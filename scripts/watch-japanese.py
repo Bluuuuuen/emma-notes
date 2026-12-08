@@ -7,7 +7,7 @@ from pathlib import Path
 REPO=Path(__file__).resolve().parents[1]
 DEFAULT=REPO.parent/'日语/日语上册_新版'
 # Files in the project that also change the generated website.
-INPUTS=['scripts/import-japanese.py','scripts/reader-back.html','japanese-source/data/timings.json']
+INPUTS=['scripts/import-japanese.py','scripts/reader-back.html','content/ja/beginner/timings.json']
 DATALESS=0x40000000  # macOS: iCloud has moved the file contents off this Mac
 RETRY=20
 
@@ -49,10 +49,10 @@ def port_busy(port):
 def page_url(port):
  config=(REPO/'docs/.vuepress/config.js').read_text()
  base=config.split('base:',1)[1].split(',')[0].strip().strip('\'"') if 'base:' in config else '/'
- return f'http://127.0.0.1:{port}{base}japanese.html'
+ return f'http://127.0.0.1:{port}{base}japanese/'
 
 def import_pages(source):
- fetch_from_icloud(source,REPO/'docs/.vuepress/public/jp',REPO/'scripts',REPO/'japanese-source')
+ fetch_from_icloud(source,REPO/'docs/.vuepress/public/learn',REPO/'scripts',REPO/'content')
  child=subprocess.Popen([sys.executable,str(REPO/'scripts/import-japanese.py'),str(source)],cwd=REPO)
  try:return child.wait()==0
  except KeyboardInterrupt:

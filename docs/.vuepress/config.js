@@ -6,8 +6,8 @@ import { viteBundler } from '@vuepress/bundler-vite'
 export default defineUserConfig({
   lang: 'en-US',
   base: '/emma-notes/',
-  title: 'Emma\'s English Notes',
-  description: '我的英语自留地',
+  title: 'Emma Notes',
+  description: '我的多语言学习自留地',
 
   head: [
     ['script', { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=G-JCQ3D0V7TH' }],
@@ -26,24 +26,18 @@ export default defineUserConfig({
     navbar: [
       '/',
       {
-        text: 'Japanese Review',
-        link: '/japanese.html',
+        text: 'English',
+        children: [
+          { text: 'Start Here', link: '/get-started.html' },
+          { text: 'Article', link: '/article/' },
+          { text: 'Category', link: '/category/' },
+          { text: 'Tag', link: '/tag/' },
+          { text: 'Timeline', link: '/timeline/' },
+        ],
       },
       {
-        text: 'Article',
-        link: '/article/',
-      },
-      {
-        text: 'Category',
-        link: '/category/',
-      },
-      {
-        text: 'Tag',
-        link: '/tag/',
-      },
-      {
-        text: 'Timeline',
-        link: '/timeline/',
+        text: 'Japanese',
+        link: '/japanese/',
       },
     ],
   }),

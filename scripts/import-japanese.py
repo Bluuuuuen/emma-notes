@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import supplied standalone readers into VuePress public assets without re-encoding audio."""
+"""Import the beginner Japanese lesson pages into the website without re-encoding audio."""
 import argparse,base64,hashlib,html,json,re,shutil,os,tempfile
 from pathlib import Path
 
@@ -23,27 +23,29 @@ STYLE="""<style>
 @media (max-width: 600px) { .jp-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>"""
 
+COURSE='ja/beginner'  # <language>/<level>: used for lesson pages and data
+
 def render_page(base,titles,index):
- """Build docs/japanese.md, grouping lessons by the units listed in the reader index."""
+ """Build the Japanese home page, grouping lessons by the units listed in the reader index."""
  titles=dict(titles);nav=[];sections=[]
  for i,(heading,body) in enumerate(re.findall(r'<section class="unit"><h2>(.*?)</h2>(.*?)</section>',index,re.S),1):
   heading=' · '.join(heading.split())
   numbers=[int(n) for n in re.findall(r'href="lesson-(\d+)\.html"',body)]
-  cards='\n'.join(f'<div class="jp-card"><a class="jp-lesson" href="{base}/jp/lesson-{n:02d}.html"><span class="jp-num">第 {n} 课</span><span class="jp-title" lang="ja">{html.escape(titles[n])}</span></a><div class="jp-actions"><a class="jp-read" href="{base}/jp/lesson-{n:02d}.html" aria-label="第 {n} 课听读课文">▶ 听读课文</a><a href="{base}/jp/translate-{n:02d}.html" aria-label="第 {n} 课翻译练习">翻译练习</a></div></div>' for n in numbers)
+  cards='\n'.join(f'<div class="jp-card"><a class="jp-lesson" href="{base}/learn/{COURSE}/lesson-{n:02d}.html"><span class="jp-num">第 {n} 课</span><span class="jp-title" lang="ja">{html.escape(titles[n])}</span></a><div class="jp-actions"><a class="jp-read" href="{base}/learn/{COURSE}/lesson-{n:02d}.html" aria-label="第 {n} 课听读">▶ 听读</a><a href="{base}/learn/{COURSE}/translate-{n:02d}.html" aria-label="第 {n} 课翻译练习">翻译练习</a></div></div>' for n in numbers)
   nav.append(f'<a href="#unit-{i}">第 {i} 单元</a>')
   sections.append(f'<h2 id="unit-{i}">{heading}</h2>\n<div class="jp-grid">\n{cards}\n</div>')
  nav='\n'.join(nav);sections='\n'.join(sections)
  return f"""---
-title: Japanese Review
+title: Japanese
 sidebar: false
 ---
 
-# Japanese Review
+# Japanese
 
 <div class="jp-page">
-<p class="jp-intro">《标准日本语》初级上册，24 课逐句听读与课后翻译练习。<br>点“听读课文”逐句点读（原声、假名注音、中文译文、生词和语法）；翻译练习可逐题显示参考答案。</p>
+<p class="jp-intro">初级 · 24 课逐句听读与翻译练习。<br>点“听读”逐句点读（原声、假名注音、中文译文、生词和语法）；翻译练习可逐题显示参考答案。</p>
 <nav class="jp-nav" aria-label="单元导航">
-<a class="jp-primary" href="{base}/jp/index.html">打开听读目录</a>
+<a class="jp-primary" href="{base}/learn/{COURSE}/index.html">听读目录</a>
 {nav}
 </nav>
 {sections}
@@ -64,7 +66,7 @@ def write_changed(path,content):
   if os.path.exists(name):os.unlink(name)
 
 def apply_timings(text,number,overrides):
- """Replace clip boundaries that were checked against the recordings (japanese-source/data/timings.json)."""
+ """Replace clip boundaries that were checked against the recordings (content/<language>/<level>/timings.json)."""
  fixes=overrides.get(number)
  if not fixes:return text
  match=re.search(r'(<script type="application/json" id="data">)(.*?)(</script>)',text,re.S)
@@ -91,10 +93,10 @@ def main():
   if not page.is_file():raise ValueError(f'源文件未就绪：{page}')
   text=page.read_text()
   if '<body' not in text.lower() or not text.rstrip().lower().endswith('</html>'):raise ValueError(f'源文件尚未保存完整：{page}')
- output=repo/'docs/.vuepress/public/jp';audio=output/'audio';audio.mkdir(parents=True,exist_ok=True)
+ output=repo/'docs/.vuepress/public/learn'/COURSE;audio=output/'audio';audio.mkdir(parents=True,exist_ok=True)
  config=(repo/'docs/.vuepress/config.js').read_text();base=re.search(r"base:\s*['\"]([^'\"]+)",config)[1].rstrip('/')
  manifest={'source':args.source.name,'pages':{},'audio':{}}
- timing_file=repo/'japanese-source/data/timings.json'
+ timing_file=repo/f'content/{COURSE}/timings.json'
  overrides=json.loads(timing_file.read_text()) if timing_file.exists() else {}
  back=(repo/'scripts/reader-back.html').read_text()
  titles=[]
@@ -133,10 +135,14 @@ def main():
    header=re.search(r'<h1[^>]*>(.*?)</h1>',text,re.S)[1]
    title=re.sub(r'<small>.*?</small>|<rt>.*?</rt>','',header,flags=re.S)
    titles.append((int(number),html.unescape(re.sub('<[^>]+>','',title)).strip()))
+  # The website is organised by language, not by textbook (the source credit in the footer stays).
+  text=re.sub(r'<title>(.*?)(?: · 标准日本语初级上册|标准日本语 初级上册 · 听读)</title>',lambda m:f"<title>{m[1] or '听读目录'} · Japanese · Emma Notes</title>",text,count=1)
+  text=text.replace('新版中日交流标准日本语 · 第2版 · 初级上册','Japanese · 初级',1).replace('随书原版录音','原版录音')
+  text=re.sub(r' · 课本第\d+—\d+页','',text,count=1).replace('课后练习「将下面的句子译成日语」','翻译练习「将下面的句子译成日语」',1)
   if '<header class="top">' in text:
-   text=text.replace('<header class="top">','<header class="top"><a href="../japanese.html">Emma Notes · Japanese Review</a>',1)
+   text=text.replace('<header class="top">',f'<header class="top"><a href="{base}/japanese/">Emma Notes · Japanese</a>',1)
   else:
-   text=text.replace('<body class="idx">','<body class="idx"><header class="top"><a href="../japanese.html">Emma Notes · Japanese Review</a><a href="../">网站首页</a></header>',1)
+   text=text.replace('<body class="idx">',f'<body class="idx"><header class="top"><a href="{base}/japanese/">Emma Notes · Japanese</a><a href="{base}/">网站首页</a></header>',1)
   text=text.replace('<a href="index.html">目录</a>','<a href="index.html">课程目录</a>',1)
   # Hash the generated page, so style or timing changes also reload an open preview.
   digest=hashlib.sha256(text.encode('utf-8')).hexdigest()
@@ -151,14 +157,14 @@ setInterval(async()=>{try{const response=await fetch('import-manifest.json',{cac
   manifest['pages'][path.name]=digest
  assert len(titles)==24 and len(list(output.glob('translate-*.html')))==24
  if args.translation_data:
-  target=repo/'japanese-source/data';target.mkdir(parents=True,exist_ok=True)
+  target=repo/'content'/COURSE;target.mkdir(parents=True,exist_ok=True)
   for name in ['questions.txt','answers.txt']:write_changed(target/name,(args.translation_data/name).read_bytes())
   questions=[line.split('|',2) for line in (target/'questions.txt').read_text().splitlines() if line.strip() and not line.startswith('#')]
   assert len(questions)==72
   for lesson,_,question in questions:
    page=(output/f'translate-{int(lesson):02d}.html').read_text()
    assert question in html.unescape(re.sub('<[^>]*>','',page)),(lesson,question)
- write_changed(repo/'docs/japanese.md',render_page(base,titles,(output/'index.html').read_text()))
+ write_changed(repo/'docs/japanese/README.md',render_page(base,titles,(output/'index.html').read_text()))
  write_changed(output/'import-manifest.json',json.dumps(manifest,ensure_ascii=False,indent=2))
  print('Imported 24 readers, 24 translation pages and 48 unchanged original audio tracks.')
 
