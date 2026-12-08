@@ -7,6 +7,10 @@ actions:
     link: /get-started.html
     type: primary
 
+  - text: 日语复习
+    link: /japanese.html
+    type: secondary
+
   - text: 🌟 About Emma
     link: /about.html
     type: secondary
@@ -39,3 +43,7 @@ Let's make English fun and part of our life! 🎉
 想了解更多？点这里 👉 [About Emma][default-theme-home]
 
 [default-theme-home]: /emma-notes/about.html
+
+## 日语复习
+
+[标准日本语初级上册：24 课听读与翻译练习](/japanese.html)

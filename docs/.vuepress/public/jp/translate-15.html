@@ -49,7 +49,7 @@ footer{max-width:880px;margin:0 auto;padding:20px;color:var(--mut);font-size:12p
 .tqlink{margin-left:10px;font-size:12px;padding:2px 8px;border:1px solid var(--line);border-radius:10px;color:var(--acc);text-decoration:none;white-space:nowrap}
 .tq .q{font-size:20px;margin:6px 0 10px;line-height:1.7}.tq .rev{margin:4px 0 8px}.tq .ans{margin-top:8px;padding-top:10px;border-top:1px dashed var(--line)}.tq .ans[hidden]{display:none}.tq .turn{margin-bottom:10px}
 </style></head><body class="tq">
-<header class="top"><a href="index.html">目录</a><nav><a href="translate-14.html">← 第14课</a><a href="translate-16.html">第16课 →</a></nav></header>
+<header class="top"><a href="../japanese.html">Emma Notes · 日语复习</a><a href="index.html">课程目录</a><nav><a href="translate-14.html">← 第14课</a><a href="translate-16.html">第16课 →</a></nav></header>
 <main>
 <section class="hero"><div class="eyebrow">第4单元 · 小李的公司生活② · 课后练习「将下面的句子译成日语」</div><h1 lang="ja"><small>第15課</small> <ruby>小野<rt>おの</rt></ruby>さんは<ruby>今<rt>いま</rt></ruby><ruby>新聞<rt>しんぶん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでいます</h1>
 <div class="jump"><a href="lesson-15.html">本课课文与语法</a></div></section>
@@ -65,4 +65,8 @@ const tog=(id,fn)=>{const b=$(id);b.addEventListener('click',()=>{const on=b.get
 tog('#t-ruby',on=>document.body.classList.toggle('noruby',on));
 tog('#t-words',on=>document.body.classList.toggle('nowords',on));
 tog('#t-all',on=>{document.querySelectorAll('.ans').forEach(a=>a.hidden=!on);document.querySelectorAll('.rev').forEach(b=>b.textContent=on?'隐藏参考答案':'显示参考答案');$('#t-all').textContent=on?'全部隐藏答案':'全部显示答案'});
-</script></body></html>
+</script><script>
+(()=>{if(!['localhost','127.0.0.1','[::1]'].includes(location.hostname)||!location.port)return;
+const name="translate-15.html",baseline="b2defc7432a3b5d030dbe46354d331180a1f26f1dbf6f6e0597adf31c2d8308b";
+setInterval(async()=>{try{const response=await fetch('import-manifest.json',{cache:'no-store'});if(!response.ok)return;const manifest=await response.json();const hash=manifest.pages?.[name];if(hash&&hash!==baseline)location.reload();}catch{}},1500);
+})();</script></body></html>

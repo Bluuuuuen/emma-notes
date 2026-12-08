@@ -49,7 +49,7 @@ footer{max-width:880px;margin:0 auto;padding:20px;color:var(--mut);font-size:12p
 .tqlink{margin-left:10px;font-size:12px;padding:2px 8px;border:1px solid var(--line);border-radius:10px;color:var(--acc);text-decoration:none;white-space:nowrap}
 .tq .q{font-size:20px;margin:6px 0 10px;line-height:1.7}.tq .rev{margin:4px 0 8px}.tq .ans{margin-top:8px;padding-top:10px;border-top:1px dashed var(--line)}.tq .ans[hidden]{display:none}.tq .turn{margin-bottom:10px}
 </style></head><body>
-<header class="top"><a href="index.html">目录</a><nav><a href="lesson-20.html">← 第20课</a><a href="lesson-22.html">第22课 →</a></nav></header>
+<header class="top"><a href="../japanese.html">Emma Notes · 日语复习</a><a href="index.html">课程目录</a><nav><a href="lesson-20.html">← 第20课</a><a href="lesson-22.html">第22课 →</a></nav></header>
 <main>
 <section class="hero"><div class="eyebrow">第6单元 · 再见！日本 · 课本第252—261页</div><h1 lang="ja"><small>第21課</small> わたしはすき<ruby>焼<rt>や</rt></ruby>きを<ruby>食<rt>た</rt></ruby>べたことがあります</h1>
 <div class="jump"><a href="#basic">基本课文</a><a href="#applied">应用课文</a><a href="#grammar">本课语法</a><a href="#notes">表达及词语讲解</a><a href="#vocab">本课生词</a><a href="#ext">词语拓展</a></div></section>
@@ -65,6 +65,8 @@ footer{max-width:880px;margin:0 auto;padding:20px;color:var(--mut);font-size:12p
 <footer>依据《新版中日交流标准日本语（第2版）初级上》课本及配套原版录音制作 · 音频均为原版录音，未经重新编码或合成</footer>
 <audio id="player" preload="auto"></audio>
 <script type="application/json" id="data">{"n": 21, "sent": [{"i": 0, "s": 6.525, "e": 9.564}, {"i": 1, "s": 18.054, "e": 21.641}, {"i": 2, "s": 23.571, "e": 26.291}, {"i": 3, "s": 28.48, "e": 29.842}, {"i": 4, "s": 33.134, "e": 35.115}, {"i": 5, "s": 35.699, "e": 40.498}, {"i": 6, "s": 42.977, "e": 45.287}, {"i": 7, "s": 45.796, "e": 49.198}, {"i": 8, "s": 51.762, "e": 54.092}, {"i": 9, "s": 54.561, "e": 58.038}, {"i": 10, "s": 60.562, "e": 62.094}, {"i": 11, "s": 62.598, "e": 65.826}, {"i": 12, "s": 98.251, "e": 102.155}, {"i": 13, "s": 102.153, "e": 107.157}, {"i": 14, "s": 107.5, "e": 119.29}, {"i": 15, "s": 119.822, "e": 125.318}, {"i": 16, "s": 125.662, "e": 129.86}, {"i": 17, "s": 130.204, "e": 131.821}, {"i": 18, "s": 132.029, "e": 135.782}, {"i": 19, "s": 144.741, "e": 148.408}, {"i": 20, "s": 148.886, "e": 152.02}, {"i": 21, "s": 152.258, "e": 161.009}, {"i": 22, "s": 161.009, "e": 165.455}, {"i": 23, "s": 165.563, "e": 169.017}], "vocab": [{"k": 0, "s": 4.495, "e": 5.408}, {"k": 1, "s": 6.305, "e": 7.887}, {"k": 2, "s": 8.166, "e": 9.319}, {"k": 3, "s": 9.723, "e": 11.424}, {"k": 4, "s": 11.788, "e": 12.602}, {"k": 5, "s": 13.569, "e": 15.031}, {"k": 6, "s": 15.445, "e": 16.458}, {"k": 7, "s": 17.061, "e": 18.034}, {"k": 8, "s": 18.488, "e": 19.336}, {"k": 9, "s": 20.004, "e": 21.047}, {"k": 10, "s": 21.256, "e": 22.344}, {"k": 11, "s": 23.252, "e": 24.609}, {"k": 12, "s": 24.928, "e": 26.176}, {"k": 13, "s": 26.704, "e": 27.947}, {"k": 14, "s": 28.176, "e": 29.488}, {"k": 15, "s": 29.902, "e": 31.224}, {"k": 16, "s": 31.523, "e": 32.457}, {"k": 17, "s": 33.144, "e": 34.597}, {"k": 18, "s": 35.659, "e": 37.006}, {"k": 19, "s": 37.485, "e": 39.032}, {"k": 20, "s": 39.241, "e": 40.743}, {"k": 21, "s": 41.401, "e": 42.908}, {"k": 22, "s": 42.942, "e": 43.91}, {"k": 23, "s": 44.613, "e": 45.716}, {"k": 24, "s": 46.349, "e": 47.866}, {"k": 25, "s": 48.639, "e": 49.852}, {"k": 26, "s": 50.485, "e": 51.364}]}</script>
+
+
 <script>(()=>{
 'use strict';
 const D=JSON.parse(document.getElementById('data').textContent);
@@ -94,7 +96,7 @@ function ready(){
   return loading;
 }
 // start decoding as soon as the page is shown, so the first click plays immediately
-ready();
+ready().catch(()=>{});
 function wavBlob(buf,s,e){
   const sr=buf.sampleRate,ch=buf.numberOfChannels;
   const a=Math.max(0,Math.round(s*sr)),b=Math.min(buf.length,Math.round(e*sr)),n=Math.max(1,b-a);
@@ -187,4 +189,36 @@ document.addEventListener('keydown',e=>{
 // full lesson audio: build object URL lazily from the same embedded original MP3
 $('details.full').addEventListener('toggle',function(){if(this.open){const a=$('#full');if(!a.src){a.src='audio/lesson-21.mp3'}}});
 })();
-</script></body></html>
+</script><style>
+#jp-back{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;padding:11px 18px;border:0;border-radius:999px;background:#2f5d4b;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.25);cursor:pointer}
+#jp-back:hover{background:#b44a30;color:#fff}
+#jp-back[hidden]{display:none}
+</style>
+<button id="jp-back" type="button" hidden>↩ 返回刚才的位置</button>
+<script>
+(()=>{
+const button=document.getElementById('jp-back'),stack=[];
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a[href^="#"]');
+  if(!link||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  const card=link.closest('.card'),anchor=card||link;
+  stack.push({anchor,card,top:anchor.getBoundingClientRect().top});
+  button.textContent=card?'↩ 返回刚才的句子':'↩ 返回刚才的位置';
+  button.hidden=false;
+});
+button.addEventListener('click',()=>{
+  const last=stack.pop();if(!last)return;
+  window.scrollTo({top:window.scrollY+last.anchor.getBoundingClientRect().top-last.top,behavior:'instant'});
+  history.replaceState(null,'',location.pathname+location.search);
+  if(last.card){last.card.classList.add('playing');setTimeout(()=>last.card.classList.remove('playing'),1500)}
+  const next=stack[stack.length-1];
+  if(next)button.textContent=next.card?'↩ 返回刚才的句子':'↩ 返回刚才的位置';
+  else button.hidden=true;
+});
+})();
+</script>
+<script>
+(()=>{if(!['localhost','127.0.0.1','[::1]'].includes(location.hostname)||!location.port)return;
+const name="lesson-21.html",baseline="174252556525f8cc4b579085048be9b7b7d90b22075f36734f8c9a36b58e3487";
+setInterval(async()=>{try{const response=await fetch('import-manifest.json',{cache:'no-store'});if(!response.ok)return;const manifest=await response.json();const hash=manifest.pages?.[name];if(hash&&hash!==baseline)location.reload();}catch{}},1500);
+})();</script></body></html>

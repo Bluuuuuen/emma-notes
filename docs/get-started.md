@@ -1,4 +1,4 @@
-# Get Started
+# 关于Emma Notes
 
 Welcome, Emma! This is your guide to start learning English in a fun and effective way.
 

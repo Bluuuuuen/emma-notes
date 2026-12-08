@@ -1,0 +1,28 @@
+<style>
+#jp-back{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;padding:11px 18px;border:0;border-radius:999px;background:#2f5d4b;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.25);cursor:pointer}
+#jp-back:hover{background:#b44a30;color:#fff}
+#jp-back[hidden]{display:none}
+</style>
+<button id="jp-back" type="button" hidden>↩ 返回刚才的位置</button>
+<script>
+(()=>{
+const button=document.getElementById('jp-back'),stack=[];
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a[href^="#"]');
+  if(!link||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  const card=link.closest('.card'),anchor=card||link;
+  stack.push({anchor,card,top:anchor.getBoundingClientRect().top});
+  button.textContent=card?'↩ 返回刚才的句子':'↩ 返回刚才的位置';
+  button.hidden=false;
+});
+button.addEventListener('click',()=>{
+  const last=stack.pop();if(!last)return;
+  window.scrollTo({top:window.scrollY+last.anchor.getBoundingClientRect().top-last.top,behavior:'instant'});
+  history.replaceState(null,'',location.pathname+location.search);
+  if(last.card){last.card.classList.add('playing');setTimeout(()=>last.card.classList.remove('playing'),1500)}
+  const next=stack[stack.length-1];
+  if(next)button.textContent=next.card?'↩ 返回刚才的句子':'↩ 返回刚才的位置';
+  else button.hidden=true;
+});
+})();
+</script>

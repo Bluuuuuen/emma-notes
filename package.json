@@ -6,9 +6,11 @@
   "type": "module",
   "scripts": {
     "docs:build": "vuepress build docs",
-    "docs:clean-dev": "vuepress dev docs --clean-cache",
-    "docs:dev": "vuepress dev docs",
-    "docs:update-package": "npx vp-update"
+    "docs:clean-dev": "python3 scripts/watch-japanese.py --dev --clean-cache",
+    "docs:dev": "python3 scripts/watch-japanese.py --dev",
+    "docs:update-package": "npx vp-update",
+    "japanese:import": "python3 scripts/import-japanese.py",
+    "japanese:watch": "python3 scripts/watch-japanese.py"
   },
   "devDependencies": {
     "@vuepress/bundler-vite": "2.0.0-rc.20",
