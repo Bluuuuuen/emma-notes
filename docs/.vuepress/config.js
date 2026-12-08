@@ -24,6 +24,7 @@ export default defineUserConfig({
     lastUpdatedText: 'Last Updated',
     themePlugins: {
       git: {
+        changelog: false,
         // Show a single author on every page instead of the names in the git history.
         contributors: {
           transform: (list) =>
