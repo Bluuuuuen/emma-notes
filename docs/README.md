@@ -4,7 +4,7 @@ title: Home ✨
 heroImage: https://vuejs.press/images/hero.png
 actions:
   - text: 🇬🇧 English
-    link: /get-started.html
+    link: /english/
     type: primary
 
   - text: 🇯🇵 日本語
@@ -37,7 +37,7 @@ Hi there！👋 欢迎来到 **Emma Notes**！
 这里是 Emma 女士用心整理的多语言学习站点。  
 从词汇、语法到听力、阅读和写作，按语言挑一个开始吧。✨
 
-- 🇬🇧 [English](/get-started.md)：学习笔记与文章
+- 🇬🇧 [English](/english/)：词汇表、写作模板、美剧和单词游戏
 - 🇯🇵 [Japanese](/japanese/)：逐句听读与翻译练习
 
 想了解更多？点这里 👉 [About Emma](/about.md)

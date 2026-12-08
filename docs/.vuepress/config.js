@@ -25,11 +25,12 @@ export default defineUserConfig({
     themePlugins: {
       git: {
         changelog: false,
-        // Show Huan Li (also committed as "李欢") by name and everyone else as Emma.
+        // Emma is credited on every page, ahead of Huan Li (also committed as "李欢") where present.
         contributors: {
           transform: (list) => {
-            const names = list.map(({ name }) => (['李欢', 'Huan Li'].includes(name) ? 'Huan Li' : 'Emma'))
-            return [...new Set(names)].map((name) => ({ name, username: '', email: '', commits: 1 }))
+            if (!list.length) return []
+            const names = list.some(({ name }) => ['李欢', 'Huan Li'].includes(name)) ? ['Emma', 'Huan Li'] : ['Emma']
+            return names.map((name) => ({ name, username: '', email: '', commits: 1 }))
           },
         },
       },
@@ -40,13 +41,7 @@ export default defineUserConfig({
       '/',
       {
         text: 'English',
-        children: [
-          { text: 'Start Here', link: '/get-started.html' },
-          { text: 'Article', link: '/article/' },
-          { text: 'Category', link: '/category/' },
-          { text: 'Tag', link: '/tag/' },
-          { text: 'Timeline', link: '/timeline/' },
-        ],
+        link: '/english/',
       },
       {
         text: 'Japanese',
