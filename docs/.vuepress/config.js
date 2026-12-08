@@ -26,7 +26,7 @@ export default defineUserConfig({
     navbar: [
       '/',
       {
-        text: '日语复习',
+        text: 'Japanese Review',
         link: '/japanese.html',
       },
       {

@@ -7,7 +7,7 @@ from pathlib import Path
 REPO=Path(__file__).resolve().parents[1]
 DEFAULT=REPO.parent/'日语/日语上册_新版'
 # Files in the project that also change the generated website.
-INPUTS=['scripts/import-japanese.py','scripts/reader-back.html','scripts/reader-theme.css','japanese-source/data/timings.json']
+INPUTS=['scripts/import-japanese.py','scripts/reader-back.html','japanese-source/data/timings.json']
 DATALESS=0x40000000  # macOS: iCloud has moved the file contents off this Mac
 RETRY=20
 

@@ -7,7 +7,7 @@ actions:
     link: /get-started.html
     type: primary
 
-  - text: 日语复习
+  - text: Japanese Review
     link: /japanese.html
     type: secondary
 
@@ -44,6 +44,6 @@ Let's make English fun and part of our life! 🎉
 
 [default-theme-home]: /emma-notes/about.html
 
-## 日语复习
+## Japanese Review
 
 [标准日本语初级上册：24 课听读与翻译练习](/japanese.html)

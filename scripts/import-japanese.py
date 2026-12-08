@@ -4,24 +4,22 @@ import argparse,base64,hashlib,html,json,re,shutil,os,tempfile
 from pathlib import Path
 
 STYLE="""<style>
-.jp-hero { padding: 1.5rem 1.6rem; border: 1px solid var(--vp-c-border, #e2e2e3); border-radius: 18px; background: linear-gradient(135deg, var(--vp-c-bg-alt, #f6f8fa), transparent); }
-.jp-page .jp-hero .jp-kicker { margin: 0; font-size: .8125rem; font-weight: 600; letter-spacing: .12em; color: var(--vp-c-accent, #299764); }
-.jp-intro { color: var(--vp-c-text-mute, #6a737d); margin: .4rem 0 0; }
-.jp-nav { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 0; }
-.jp-page .jp-nav a { padding: .3rem .85rem; border: 1px solid var(--vp-c-border, #e2e2e3); border-radius: 999px; font-size: .875rem; font-weight: 500; line-height: 1.6; text-decoration: none; }
-.jp-page .jp-nav a:hover { border-color: var(--vp-c-accent, #299764); }
-.jp-page .jp-nav a.jp-primary { background: var(--vp-c-accent, #299764); border-color: var(--vp-c-accent, #299764); color: var(--vp-c-bg, #fff); }
-.jp-page h2 { font-size: 1.1rem; border-bottom: 0; }
+.jp-page { --jp-card: #fffefb; --jp-line: #e2dfd3; --jp-ink: #22302c; --jp-mut: #68736d; --jp-grn: #2f5d4b; --jp-acc: #b44a30; --jp-on: #fff; }
+[data-theme="dark"] .jp-page { --jp-card: #1f2422; --jp-line: #39423e; --jp-ink: #e4e7e2; --jp-mut: #9aa59e; --jp-grn: #7fc0a2; --jp-acc: #e58a72; --jp-on: #10201a; }
+.jp-intro { color: var(--jp-mut); }
+.jp-nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+.jp-page .jp-nav a, .jp-page .jp-actions a { display: inline-block; padding: .25rem .8rem; border: 1px solid var(--jp-line); border-radius: 6px; background: var(--jp-card); color: var(--jp-ink); font-size: .8125rem; font-weight: 500; line-height: 1.7; text-decoration: none; }
+.jp-page .jp-nav a:hover, .jp-page .jp-actions a:hover { border-color: var(--jp-acc); color: var(--jp-acc); }
+.jp-page h2 { font-size: 1.15rem; border-bottom: 2px solid var(--jp-ink); }
 .jp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: .75rem; }
-.jp-card { display: flex; flex-direction: column; border: 1px solid var(--vp-c-border, #e2e2e3); border-radius: 14px; overflow: hidden; box-shadow: 0 6px 18px -14px rgba(0,0,0,.35); transition: border-color .2s, transform .2s, box-shadow .2s; }
-.jp-card:hover, .jp-card:focus-within { border-color: var(--vp-c-accent, #299764); transform: translateY(-2px); box-shadow: 0 12px 24px -16px rgba(0,0,0,.45); }
-@media (prefers-reduced-motion: reduce) { .jp-card { transition: none; } }
-.jp-page .jp-card a { text-decoration: none; }
-.jp-page .jp-card .jp-lesson { flex: 1; display: block; padding: .8rem 1rem .6rem; color: var(--vp-c-text, #2c3e50); }
-.jp-num { display: block; font-size: .75rem; font-weight: 600; color: var(--vp-c-accent, #299764); }
-.jp-title { display: block; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Songti SC", serif; font-size: 1.1rem; font-weight: 500; line-height: 1.6; }
-.jp-page .jp-card .jp-drill { display: block; padding: .45rem 1rem; border-top: 1px dashed var(--vp-c-border, #e2e2e3); font-size: .8125rem; font-weight: 500; }
-.jp-page .jp-card .jp-drill:hover { background: var(--vp-c-bg-alt, rgba(127,127,127,.08)); }
+.jp-card { display: flex; flex-direction: column; padding: .8rem 1.1rem; border: 1px solid var(--jp-line); border-radius: 10px; background: var(--jp-card); }
+.jp-card:hover, .jp-card:focus-within { border-color: var(--jp-acc); }
+.jp-page .jp-card .jp-lesson { flex: 1; display: block; color: var(--jp-ink); text-decoration: none; }
+.jp-num { display: block; font-size: .75rem; font-weight: 700; color: var(--jp-acc); }
+.jp-title { display: block; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Songti SC", serif; font-size: 1.2rem; font-weight: 500; line-height: 1.9; }
+.jp-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
+.jp-page .jp-actions a.jp-read, .jp-page .jp-nav a.jp-primary { background: var(--jp-grn); border-color: var(--jp-grn); color: var(--jp-on); }
+.jp-page .jp-actions a.jp-read:hover, .jp-page .jp-nav a.jp-primary:hover { background: var(--jp-acc); border-color: var(--jp-acc); color: var(--jp-on); }
 @media (max-width: 600px) { .jp-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>"""
 
@@ -31,26 +29,23 @@ def render_page(base,titles,index):
  for i,(heading,body) in enumerate(re.findall(r'<section class="unit"><h2>(.*?)</h2>(.*?)</section>',index,re.S),1):
   heading=' · '.join(heading.split())
   numbers=[int(n) for n in re.findall(r'href="lesson-(\d+)\.html"',body)]
-  cards='\n'.join(f'<div class="jp-card"><a class="jp-lesson" href="{base}/jp/lesson-{n:02d}.html"><span class="jp-num">第 {n} 课</span><span class="jp-title" lang="ja">{html.escape(titles[n])}</span></a><a class="jp-drill" href="{base}/jp/translate-{n:02d}.html" aria-label="第 {n} 课翻译练习">翻译练习 →</a></div>' for n in numbers)
+  cards='\n'.join(f'<div class="jp-card"><a class="jp-lesson" href="{base}/jp/lesson-{n:02d}.html"><span class="jp-num">第 {n} 课</span><span class="jp-title" lang="ja">{html.escape(titles[n])}</span></a><div class="jp-actions"><a class="jp-read" href="{base}/jp/lesson-{n:02d}.html" aria-label="第 {n} 课听读课文">▶ 听读课文</a><a href="{base}/jp/translate-{n:02d}.html" aria-label="第 {n} 课翻译练习">翻译练习</a></div></div>' for n in numbers)
   nav.append(f'<a href="#unit-{i}">第 {i} 单元</a>')
   sections.append(f'<h2 id="unit-{i}">{heading}</h2>\n<div class="jp-grid">\n{cards}\n</div>')
  nav='\n'.join(nav);sections='\n'.join(sections)
  return f"""---
-title: 日语复习
+title: Japanese Review
 sidebar: false
 ---
 
-# 日语复习
+# Japanese Review
 
 <div class="jp-page">
-<div class="jp-hero">
-<p class="jp-kicker" lang="ja">標準日本語 · 初級上</p>
-<p class="jp-intro">《标准日本语》初级上册，24 课逐句听读与课后翻译练习。<br>点课文标题进入听读（原声、假名注音、中文译文、生词和语法）；翻译练习可逐题显示参考答案。</p>
+<p class="jp-intro">《标准日本语》初级上册，24 课逐句听读与课后翻译练习。<br>点“听读课文”逐句点读（原声、假名注音、中文译文、生词和语法）；翻译练习可逐题显示参考答案。</p>
 <nav class="jp-nav" aria-label="单元导航">
 <a class="jp-primary" href="{base}/jp/index.html">打开听读目录</a>
 {nav}
 </nav>
-</div>
 {sections}
 </div>
 
@@ -102,10 +97,6 @@ def main():
  timing_file=repo/'japanese-source/data/timings.json'
  overrides=json.loads(timing_file.read_text()) if timing_file.exists() else {}
  back=(repo/'scripts/reader-back.html').read_text()
- # Follow the site's own light/dark switch, falling back to the system setting.
- theme=("<style>"+(repo/'scripts/reader-theme.css').read_text()+"</style><script>(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),"
-  "set=()=>{let m;try{m=localStorage.getItem('vuepress-color-scheme')}catch{}"
-  "document.documentElement.dataset.theme=m==='dark'||(m!=='light'&&q.matches)?'dark':'light'};set();q.addEventListener('change',set)})()</script>")
  titles=[]
  for path in sorted(args.source.glob('*.html')):
   raw=path.read_bytes()
@@ -143,12 +134,10 @@ def main():
    title=re.sub(r'<small>.*?</small>|<rt>.*?</rt>','',header,flags=re.S)
    titles.append((int(number),html.unescape(re.sub('<[^>]+>','',title)).strip()))
   if '<header class="top">' in text:
-   text=text.replace('<header class="top">','<header class="top"><a href="../japanese.html">Emma Notes · 日语复习</a>',1)
+   text=text.replace('<header class="top">','<header class="top"><a href="../japanese.html">Emma Notes · Japanese Review</a>',1)
   else:
-   text=text.replace('<body class="idx">','<body class="idx"><header class="top"><a href="../japanese.html">Emma Notes · 日语复习</a><a href="../">网站首页</a></header>',1)
+   text=text.replace('<body class="idx">','<body class="idx"><header class="top"><a href="../japanese.html">Emma Notes · Japanese Review</a><a href="../">网站首页</a></header>',1)
   text=text.replace('<a href="index.html">目录</a>','<a href="index.html">课程目录</a>',1)
-  if '</head>' not in text:raise ValueError(f'{path.name}: missing </head>')
-  text=text.replace('</head>',theme+'</head>',1)
   # Hash the generated page, so style or timing changes also reload an open preview.
   digest=hashlib.sha256(text.encode('utf-8')).hexdigest()
   refresh="""<script>
