@@ -48,7 +48,59 @@ footer{max-width:880px;margin:0 auto;padding:20px;color:var(--mut);font-size:12p
 .nchip{border-left-color:#5b7f6b}
 .tqlink{margin-left:10px;font-size:12px;padding:2px 8px;border:1px solid var(--line);border-radius:10px;color:var(--acc);text-decoration:none;white-space:nowrap}
 .tq .q{font-size:20px;margin:6px 0 10px;line-height:1.7}.tq .rev{margin:4px 0 8px}.tq .ans{margin-top:8px;padding-top:10px;border-top:1px dashed var(--line)}.tq .ans[hidden]{display:none}.tq .turn{margin-bottom:10px}
-</style></head><body>
+</style><style>/* Website-only skin for the readers. Injected by import-japanese.py; the offline pages are not affected. */
+:root{--ink:#1f2b27;--mut:#6b766f;--paper:#f7f5ef;--line:#e6e2d6;--acc:#b44a30;--grn:#2f6b53;--card:#fffefb;--soft:#f1ede2;
+ --text2:#3d4b45;--shadow:0 1px 2px rgba(45,40,25,.05),0 6px 20px -12px rgba(45,40,25,.18);--bar:rgba(247,245,239,.86);--on:#fff;--tip:#f9f0e0;--tipink:#4a3520}
+:root[data-theme=dark]{color-scheme:dark;--ink:#e6e8e3;--mut:#98a39c;--paper:#161a19;--line:#303835;--acc:#e8806a;--grn:#7cc4a4;--card:#1e2422;--soft:#262d2a;
+ --text2:#c3ccc6;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -14px rgba(0,0,0,.7);--bar:rgba(22,26,25,.86);--on:#10201a;--tip:#2e281c;--tipink:#e4d3b2}
+body{-webkit-font-smoothing:antialiased}
+.top{gap:16px;flex-wrap:wrap}
+.top a{padding:5px 12px;border-radius:999px;transition:background .15s,color .15s}.top a:hover{background:var(--soft)}.top nav{gap:6px}
+.hero{padding:30px 28px 24px;margin-top:6px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,var(--card),var(--soft));box-shadow:var(--shadow)}
+.eyebrow{letter-spacing:.1em}
+h1{margin:8px 0 14px}
+.jump{gap:8px}.jump a{border:1px solid var(--line);border-radius:999px;padding:3px 14px;background:var(--card);color:var(--grn)}.jump a:hover{border-color:var(--grn)}
+.toolbar{background:var(--bar);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--line);border-radius:14px;padding:9px 12px;top:8px;box-shadow:var(--shadow)}
+button,select{border-radius:999px;padding:5px 13px;transition:background .15s,border-color .15s,color .15s,transform .1s}
+button:active{transform:scale(.96)}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--grn);border-color:var(--grn);color:var(--on)}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--grn);outline-offset:2px}
+h2.sec{border-bottom:0;display:flex;align-items:center;gap:10px;font-size:21px;margin:44px 0 14px;scroll-margin-top:76px}
+h2.sec::before{content:"";width:5px;height:1.05em;border-radius:3px;background:var(--acc)}
+.card{border-radius:16px;padding:18px 22px 14px;margin:14px 0;box-shadow:var(--shadow);scroll-margin-top:80px;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:color-mix(in srgb,var(--grn) 40%,var(--line))}
+.card.playing{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent),var(--shadow)}
+.num{border:0;background:color-mix(in srgb,var(--acc) 13%,transparent);border-radius:999px;min-width:22px;text-align:center;padding:0 7px}
+ruby rt{color:var(--mut)}
+.zh{color:var(--text2);margin-bottom:12px}
+.play{background:var(--grn);border-color:var(--grn);color:var(--on);padding:6px 18px;font-weight:600}.play:hover{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.words{border-top:1px solid var(--line);margin-top:10px}
+.w,.xi{border-bottom-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.wm,.xv,.gz{color:var(--text2)}.vi{color:var(--mut)}.from{color:var(--mut);border-color:var(--line)}
+.wa{border-radius:999px}.wa:hover{color:var(--on)}
+.nn{color:var(--tipink);background:var(--tip)}
+.gr{margin-top:10px;gap:6px}
+.gchip{color:var(--tipink);background:var(--tip);border-left:0;border-radius:10px;padding:7px 12px}.gchip b{color:var(--acc);margin-right:2px}.gchip:hover{background:var(--tip);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent)}
+.glist .g{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;scroll-margin-top:80px;box-shadow:var(--shadow)}
+.glist .g:target{border-color:var(--acc)}
+.gn{background:var(--grn);color:var(--on)}
+.ex{border-radius:10px;padding:6px 14px}
+details.full{border-radius:14px}
+footer{text-align:center;border-top:0}
+/* lesson index */
+.idx .unit{margin:34px 0}.idx .unit h2{border-bottom:0;margin:0 0 12px}
+.idx ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.idx li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 14px;box-shadow:var(--shadow);flex-wrap:wrap;gap:4px 8px;transition:transform .15s,border-color .15s}
+.idx li:hover{border-color:var(--grn);transform:translateY(-2px)}
+.idx li a:not(.tqlink){flex-direction:column;gap:0;align-items:flex-start;flex:1 1 100%}
+.idx li em{margin:0 0 6px}.idx li a.tqlink{flex:0 0 auto;margin:0 0 6px auto;border-radius:999px;padding:1px 12px}
+/* translation drills */
+.tq .q{font-weight:500}
+@media(max-width:600px){.hero{padding:20px 16px;border-radius:16px}.card{padding:14px 14px 12px}.idx ul{grid-template-columns:minmax(0,1fr)}
+ .toolbar{gap:6px;padding:7px 8px}.toolbar button{padding:3px 10px}#status:empty{display:none}
+ .card,.glist .g,h2.sec{scroll-margin-top:110px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style><script>(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),set=()=>{let m;try{m=localStorage.getItem('vuepress-color-scheme')}catch{}document.documentElement.dataset.theme=m==='dark'||(m!=='light'&&q.matches)?'dark':'light'};set();q.addEventListener('change',set)})()</script></head><body>
 <header class="top"><a href="../japanese.html">Emma Notes · 日语复习</a><a href="index.html">课程目录</a><nav><a href="lesson-17.html">← 第17课</a><a href="lesson-19.html">第19课 →</a></nav></header>
 <main>
 <section class="hero"><div class="eyebrow">第5单元 · 小李在日本迎新春 · 课本第216—225页</div><h1 lang="ja"><small>第18課</small> <ruby>携帯電話<rt>けいたいでんわ</rt></ruby>はとても<ruby>小<rt>ちい</rt></ruby>さくなりました</h1>
@@ -219,6 +271,6 @@ button.addEventListener('click',()=>{
 </script>
 <script>
 (()=>{if(!['localhost','127.0.0.1','[::1]'].includes(location.hostname)||!location.port)return;
-const name="lesson-18.html",baseline="5e2252df2082b96690bff175adbef15c8b35c02bb1d6f670792cc0cd6789fc7b";
+const name="lesson-18.html",baseline="eda9f98bd51ee4f83a016c7fc168ca7bb99dd7f2e920afadf0ae4240d88887da";
 setInterval(async()=>{try{const response=await fetch('import-manifest.json',{cache:'no-store'});if(!response.ok)return;const manifest=await response.json();const hash=manifest.pages?.[name];if(hash&&hash!==baseline)location.reload();}catch{}},1500);
 })();</script></body></html>

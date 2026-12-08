@@ -4,15 +4,18 @@ import argparse,base64,hashlib,html,json,re,shutil,os,tempfile
 from pathlib import Path
 
 STYLE="""<style>
-.jp-intro { color: var(--vp-c-text-mute, #6a737d); margin-top: 0; }
+.jp-hero { padding: 1.5rem 1.6rem; border: 1px solid var(--vp-c-border, #e2e2e3); border-radius: 18px; background: linear-gradient(135deg, var(--vp-c-bg-alt, #f6f8fa), transparent); }
+.jp-page .jp-hero .jp-kicker { margin: 0; font-size: .8125rem; font-weight: 600; letter-spacing: .12em; color: var(--vp-c-accent, #299764); }
+.jp-intro { color: var(--vp-c-text-mute, #6a737d); margin: .4rem 0 0; }
 .jp-nav { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 0; }
 .jp-page .jp-nav a { padding: .3rem .85rem; border: 1px solid var(--vp-c-border, #e2e2e3); border-radius: 999px; font-size: .875rem; font-weight: 500; line-height: 1.6; text-decoration: none; }
 .jp-page .jp-nav a:hover { border-color: var(--vp-c-accent, #299764); }
 .jp-page .jp-nav a.jp-primary { background: var(--vp-c-accent, #299764); border-color: var(--vp-c-accent, #299764); color: var(--vp-c-bg, #fff); }
-.jp-page h2 { font-size: 1.15rem; border-bottom: 1px solid var(--vp-c-border, #e2e2e3); }
+.jp-page h2 { font-size: 1.1rem; border-bottom: 0; }
 .jp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: .75rem; }
-.jp-card { display: flex; flex-direction: column; border: 1px solid var(--vp-c-border, #e2e2e3); border-radius: 10px; overflow: hidden; transition: border-color .2s; }
-.jp-card:hover, .jp-card:focus-within { border-color: var(--vp-c-accent, #299764); }
+.jp-card { display: flex; flex-direction: column; border: 1px solid var(--vp-c-border, #e2e2e3); border-radius: 14px; overflow: hidden; box-shadow: 0 6px 18px -14px rgba(0,0,0,.35); transition: border-color .2s, transform .2s, box-shadow .2s; }
+.jp-card:hover, .jp-card:focus-within { border-color: var(--vp-c-accent, #299764); transform: translateY(-2px); box-shadow: 0 12px 24px -16px rgba(0,0,0,.45); }
+@media (prefers-reduced-motion: reduce) { .jp-card { transition: none; } }
 .jp-page .jp-card a { text-decoration: none; }
 .jp-page .jp-card .jp-lesson { flex: 1; display: block; padding: .8rem 1rem .6rem; color: var(--vp-c-text, #2c3e50); }
 .jp-num { display: block; font-size: .75rem; font-weight: 600; color: var(--vp-c-accent, #299764); }
@@ -40,11 +43,14 @@ sidebar: false
 # 日语复习
 
 <div class="jp-page">
+<div class="jp-hero">
+<p class="jp-kicker" lang="ja">標準日本語 · 初級上</p>
 <p class="jp-intro">《标准日本语》初级上册，24 课逐句听读与课后翻译练习。<br>点课文标题进入听读（原声、假名注音、中文译文、生词和语法）；翻译练习可逐题显示参考答案。</p>
 <nav class="jp-nav" aria-label="单元导航">
 <a class="jp-primary" href="{base}/jp/index.html">打开听读目录</a>
 {nav}
 </nav>
+</div>
 {sections}
 </div>
 
@@ -96,9 +102,13 @@ def main():
  timing_file=repo/'japanese-source/data/timings.json'
  overrides=json.loads(timing_file.read_text()) if timing_file.exists() else {}
  back=(repo/'scripts/reader-back.html').read_text()
+ # Follow the site's own light/dark switch, falling back to the system setting.
+ theme=("<style>"+(repo/'scripts/reader-theme.css').read_text()+"</style><script>(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),"
+  "set=()=>{let m;try{m=localStorage.getItem('vuepress-color-scheme')}catch{}"
+  "document.documentElement.dataset.theme=m==='dark'||(m!=='light'&&q.matches)?'dark':'light'};set();q.addEventListener('change',set)})()</script>")
  titles=[]
  for path in sorted(args.source.glob('*.html')):
-  raw=path.read_bytes();digest=hashlib.sha256(raw).hexdigest()
+  raw=path.read_bytes()
   assets=[];text=raw.decode('utf-8');n=re.search(r'lesson-(\d+)\.html',path.name)
   if n:
    number=n[1]
@@ -126,7 +136,9 @@ def main():
    text=text.replace("a.src=URL.createObjectURL(new Blob([b64('a-lesson')],{type:'audio/mpeg'}))",f"a.src='audio/lesson-{number}.mp3'")
    text=text.replace("bufs.ok=true;say('');document.body.classList.add('audio-ready');\n  })();", "bufs.ok=true;say('');document.body.classList.add('audio-ready');\n  })().catch(e=>{loading=null;say('录音载入失败，请再点一次');throw e});")
    text=text.replace('\nready();','\nready().catch(()=>{});')
-   if 'id="jp-back"' not in text:text=text.replace('</body>',back+'</body>')
+   # The offline pages carry their own copy of the back button; always publish the current one.
+   text=re.sub(r'<style>\s*#jp-back\{.*?</script>\s*','',text,flags=re.S)
+   text=text.replace('</body>',back+'</body>')
    header=re.search(r'<h1[^>]*>(.*?)</h1>',text,re.S)[1]
    title=re.sub(r'<small>.*?</small>|<rt>.*?</rt>','',header,flags=re.S)
    titles.append((int(number),html.unescape(re.sub('<[^>]+>','',title)).strip()))
@@ -135,6 +147,10 @@ def main():
   else:
    text=text.replace('<body class="idx">','<body class="idx"><header class="top"><a href="../japanese.html">Emma Notes · 日语复习</a><a href="../">网站首页</a></header>',1)
   text=text.replace('<a href="index.html">目录</a>','<a href="index.html">课程目录</a>',1)
+  if '</head>' not in text:raise ValueError(f'{path.name}: missing </head>')
+  text=text.replace('</head>',theme+'</head>',1)
+  # Hash the generated page, so style or timing changes also reload an open preview.
+  digest=hashlib.sha256(text.encode('utf-8')).hexdigest()
   refresh="""<script>
 (()=>{if(!['localhost','127.0.0.1','[::1]'].includes(location.hostname)||!location.port)return;
 const name=__NAME__,baseline=__HASH__;

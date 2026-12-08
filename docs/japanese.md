@@ -6,6 +6,8 @@ sidebar: false
 # 日语复习
 
 <div class="jp-page">
+<div class="jp-hero">
+<p class="jp-kicker" lang="ja">標準日本語 · 初級上</p>
 <p class="jp-intro">《标准日本语》初级上册，24 课逐句听读与课后翻译练习。<br>点课文标题进入听读（原声、假名注音、中文译文、生词和语法）；翻译练习可逐题显示参考答案。</p>
 <nav class="jp-nav" aria-label="单元导航">
 <a class="jp-primary" href="/emma-notes/jp/index.html">打开听读目录</a>
@@ -16,6 +18,7 @@ sidebar: false
 <a href="#unit-5">第 5 单元</a>
 <a href="#unit-6">第 6 单元</a>
 </nav>
+</div>
 <h2 id="unit-1">第1单元 · 小李赴日</h2>
 <div class="jp-grid">
 <div class="jp-card"><a class="jp-lesson" href="/emma-notes/jp/lesson-01.html"><span class="jp-num">第 1 课</span><span class="jp-title" lang="ja">李さんは中国人です</span></a><a class="jp-drill" href="/emma-notes/jp/translate-01.html" aria-label="第 1 课翻译练习">翻译练习 →</a></div>
@@ -61,15 +64,18 @@ sidebar: false
 </div>
 
 <style>
-.jp-intro { color: var(--vp-c-text-mute, #6a737d); margin-top: 0; }
+.jp-hero { padding: 1.5rem 1.6rem; border: 1px solid var(--vp-c-border, #e2e2e3); border-radius: 18px; background: linear-gradient(135deg, var(--vp-c-bg-alt, #f6f8fa), transparent); }
+.jp-page .jp-hero .jp-kicker { margin: 0; font-size: .8125rem; font-weight: 600; letter-spacing: .12em; color: var(--vp-c-accent, #299764); }
+.jp-intro { color: var(--vp-c-text-mute, #6a737d); margin: .4rem 0 0; }
 .jp-nav { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 0; }
 .jp-page .jp-nav a { padding: .3rem .85rem; border: 1px solid var(--vp-c-border, #e2e2e3); border-radius: 999px; font-size: .875rem; font-weight: 500; line-height: 1.6; text-decoration: none; }
 .jp-page .jp-nav a:hover { border-color: var(--vp-c-accent, #299764); }
 .jp-page .jp-nav a.jp-primary { background: var(--vp-c-accent, #299764); border-color: var(--vp-c-accent, #299764); color: var(--vp-c-bg, #fff); }
-.jp-page h2 { font-size: 1.15rem; border-bottom: 1px solid var(--vp-c-border, #e2e2e3); }
+.jp-page h2 { font-size: 1.1rem; border-bottom: 0; }
 .jp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: .75rem; }
-.jp-card { display: flex; flex-direction: column; border: 1px solid var(--vp-c-border, #e2e2e3); border-radius: 10px; overflow: hidden; transition: border-color .2s; }
-.jp-card:hover, .jp-card:focus-within { border-color: var(--vp-c-accent, #299764); }
+.jp-card { display: flex; flex-direction: column; border: 1px solid var(--vp-c-border, #e2e2e3); border-radius: 14px; overflow: hidden; box-shadow: 0 6px 18px -14px rgba(0,0,0,.35); transition: border-color .2s, transform .2s, box-shadow .2s; }
+.jp-card:hover, .jp-card:focus-within { border-color: var(--vp-c-accent, #299764); transform: translateY(-2px); box-shadow: 0 12px 24px -16px rgba(0,0,0,.45); }
+@media (prefers-reduced-motion: reduce) { .jp-card { transition: none; } }
 .jp-page .jp-card a { text-decoration: none; }
 .jp-page .jp-card .jp-lesson { flex: 1; display: block; padding: .8rem 1rem .6rem; color: var(--vp-c-text, #2c3e50); }
 .jp-num { display: block; font-size: .75rem; font-weight: 600; color: var(--vp-c-accent, #299764); }
