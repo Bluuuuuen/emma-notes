@@ -8,7 +8,7 @@ const GROUPS = {
   '【Emma】英汉对译表': ['查词汇', '中英对照表。背单词时通读，写作或翻译时按 ⌘F / Ctrl+F 查词。'],
   '【Emma】Writing万花筒': ['练写作', '备忘录和常用文体的格式模板。动笔前找到对应格式，照着写。'],
   电影推荐: ['看剧学英语', '挑一部喜欢的剧，看推荐理由和经典台词，边看边积累。'],
-  '【Emma】Worlde 小游戏': ['玩单词', '碎片时间猜一局 Wordle，顺便练拼写。'],
+  '【Emma】Worlde 小游戏': ['小游戏', '碎片时间猜一局 Wordle，顺便练拼写。'],
 }
 
 const category = useBlogCategory('category')
