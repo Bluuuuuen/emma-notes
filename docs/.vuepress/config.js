@@ -21,6 +21,16 @@ export default defineUserConfig({
   ],
   
   theme: defaultTheme({
+    lastUpdatedText: 'Last Updated',
+    themePlugins: {
+      git: {
+        // Show a single author on every page instead of the names in the git history.
+        contributors: {
+          transform: (list) =>
+            list.length ? [{ name: 'Emma', username: '', email: '', commits: list.length }] : [],
+        },
+      },
+    },
     logo: 'https://vuejs.press/images/hero.png',
 
     navbar: [
