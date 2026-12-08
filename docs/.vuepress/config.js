@@ -25,10 +25,12 @@ export default defineUserConfig({
     themePlugins: {
       git: {
         changelog: false,
-        // Show a single author on every page instead of the names in the git history.
+        // Show 李欢 (also committed as "Huan Li") by name and everyone else as Emma.
         contributors: {
-          transform: (list) =>
-            list.length ? [{ name: 'Emma', username: '', email: '', commits: list.length }] : [],
+          transform: (list) => {
+            const names = list.map(({ name }) => (['李欢', 'Huan Li'].includes(name) ? '李欢' : 'Emma'))
+            return [...new Set(names)].map((name) => ({ name, username: '', email: '', commits: 1 }))
+          },
         },
       },
     },
