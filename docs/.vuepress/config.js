@@ -25,10 +25,10 @@ export default defineUserConfig({
     themePlugins: {
       git: {
         changelog: false,
-        // Show 李欢 (also committed as "Huan Li") by name and everyone else as Emma.
+        // Show Huan Li (also committed as "李欢") by name and everyone else as Emma.
         contributors: {
           transform: (list) => {
-            const names = list.map(({ name }) => (['李欢', 'Huan Li'].includes(name) ? '李欢' : 'Emma'))
+            const names = list.map(({ name }) => (['李欢', 'Huan Li'].includes(name) ? 'Huan Li' : 'Emma'))
             return [...new Set(names)].map((name) => ({ name, username: '', email: '', commits: 1 }))
           },
         },
