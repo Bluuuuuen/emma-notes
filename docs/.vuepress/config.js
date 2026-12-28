@@ -10,12 +10,12 @@ export default defineUserConfig({
   description: '我的多语言学习自留地',
 
   head: [
-    ['script', { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=G-JCQ3D0V7TH' }],
+    ['script', { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=G-S7DJHSYSV7' }],
     ['script', {}, `
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-JCQ3D0V7TH');
+      gtag('config', 'G-S7DJHSYSV7');
     `],
     ['link', { rel: 'icon', href: '/favicon.ico' }],
     // Chinese serif for the two language pages. Loaded without blocking; system fonts show if it is unreachable.

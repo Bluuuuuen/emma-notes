@@ -5,8 +5,8 @@ from pathlib import Path
 
 COURSE='ja/beginner'  # <language>/<level>: used for lesson pages and data
 # The same Google Analytics tag as the site (docs/.vuepress/config.js); these static pages do not get it from there.
-ANALYTICS='''<script async src="https://www.googletagmanager.com/gtag/js?id=G-JCQ3D0V7TH"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JCQ3D0V7TH');</script>
+ANALYTICS='''<script async src="https://www.googletagmanager.com/gtag/js?id=G-S7DJHSYSV7"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S7DJHSYSV7');</script>
 '''
 
 def unit_data(titles,index):
