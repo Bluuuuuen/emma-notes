@@ -5,7 +5,7 @@ import { viteBundler } from '@vuepress/bundler-vite'
 
 export default defineUserConfig({
   lang: 'en-US',
-  base: '/emma-notes/',
+  base: '/',
   title: 'Emma Notes',
   description: '我的多语言学习自留地',
 
@@ -17,7 +17,7 @@ export default defineUserConfig({
       gtag('js', new Date());
       gtag('config', 'G-JCQ3D0V7TH');
     `],
-    ['link', { rel: 'icon', href: '/emma-notes/favicon.ico' }]
+    ['link', { rel: 'icon', href: '/favicon.ico' }]
   ],
   
   theme: defaultTheme({

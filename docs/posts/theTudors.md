@@ -7,7 +7,7 @@ tag:
   - 英剧  
   - 宫廷  
   - 都铎王朝  
-cover: emma-notes/posters/theTudors.jpg  
+cover: posters/theTudors.jpg  
 excerpt: <p>The Tudors："血色玫瑰王座，信仰与欲望撕裂的英格兰"</p>  
 ---  
 

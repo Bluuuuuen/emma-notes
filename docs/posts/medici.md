@@ -7,7 +7,7 @@ tag:
   - 英剧
   - 权谋
   - 佛罗伦萨
-cover: emma-notes/posters/medici.jpg
+cover: posters/medici.jpg
 excerpt: <p>Medici："金线编织的权力王座，艺术荣光下的阴谋与救赎"</p>
 ---
 
