@@ -1,5 +1,6 @@
 import { defineClientConfig } from 'vuepress/client'
 import EnglishHome from './components/EnglishHome.vue'
+import Feedback from './gallery/Feedback.vue'
 import JapaneseHome from './components/JapaneseHome.vue'
 import GalleryArticles from './gallery/GalleryArticles.vue'
 import GalleryCategory from './gallery/GalleryCategory.vue'
@@ -17,6 +18,7 @@ export default defineClientConfig({
       watchReading(router)
     }
   },
+  rootComponents: [Feedback],
   layouts: {
     Layout: GalleryLayout,
     NotFound: GalleryNotFound,

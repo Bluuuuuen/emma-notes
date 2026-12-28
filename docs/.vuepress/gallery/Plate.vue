@@ -15,7 +15,6 @@ const turned = ref(false)
     <button v-if="art.back" type="button" class="gx-flip" :class="{ turned }" :aria-pressed="turned" aria-label="翻转画作" @click="turned = !turned">
       <span class="gx-leaf">
         <img :src="withBase(art.img)" :alt="`${art.artist}，${art.title}`" :aria-hidden="turned" />
-        <span class="gx-dogear" aria-hidden="true"></span>
         <span class="gx-verso"><img :src="withBase(art.back.img)" :alt="art.back.name" :aria-hidden="!turned" /></span>
       </span>
     </button>
@@ -37,8 +36,5 @@ const turned = ref(false)
 .gx-leaf > img { display: block; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .gx-verso { position: absolute; inset: 0; display: flex; justify-content: center; transform: rotateY(180deg); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .gx-flip .gx-verso img { width: auto; height: 100%; max-width: 100%; object-fit: contain; }
-/* a turned-up corner says the painting has another side; it is all a phone visitor gets */
-.gx-dogear { position: absolute; right: 0; bottom: 0; width: 30px; height: 30px; background: linear-gradient(135deg, #efe4c8 0 42%, #cbb98f 50%, var(--gx-wall) 50.5%); filter: drop-shadow(-2px -2px 3px rgba(0, 0, 0, .35)); -webkit-backface-visibility: hidden; backface-visibility: hidden; transition: width .3s, height .3s; }
-.gx-flip:hover .gx-dogear { width: 40px; height: 40px; }
 @media (prefers-reduced-motion: reduce) { .gx-leaf { transition: none; } }
 </style>

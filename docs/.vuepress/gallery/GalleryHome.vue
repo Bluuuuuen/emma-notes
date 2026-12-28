@@ -4,6 +4,7 @@ import VPAutoLink from '@theme/VPAutoLink.vue'
 import VPHomeFooter from '@theme/VPHomeFooter.vue'
 import { computed } from 'vue'
 import { Content, RouteLink, usePageFrontmatter, useRouter, useSiteData, withBase } from 'vuepress/client'
+import { openFeedback } from './feedback.js'
 import Plate from './Plate.vue'
 
 const frontmatter = usePageFrontmatter()
@@ -68,6 +69,12 @@ const features = computed(() => (frontmatter.value.features ?? []).map((f) => ({
       </div>
       <div class="gx-intro" vp-content><Content /></div>
       <VPHomeFooter />
+      <p class="gx-suggest"><button type="button" @click="openFeedback">意见箱</button></p>
     </section>
   </main>
 </template>
+
+<style>
+.gx-suggest { margin: 4px 0 0; text-align: center; }
+.gx-suggest button { padding: 4px 2px; border: 0; border-bottom: 1px solid var(--gx-oxblood); background: none; color: var(--gx-oxblood); font-family: var(--gx-serif); font-size: 13px; letter-spacing: .3em; cursor: pointer; }
+</style>

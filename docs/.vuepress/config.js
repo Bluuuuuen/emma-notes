@@ -48,6 +48,10 @@ export default defineUserConfig({
         text: 'Japanese',
         link: '/japanese/',
       },
+      {
+        text: '意见箱',
+        link: '/#feedback',
+      },
     ],
   }),
 
