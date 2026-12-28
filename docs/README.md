@@ -16,28 +16,25 @@ actions:
     type: secondary
 
 features:
-  - title: 📚 每日积累 (Daily Learning)
-    details: 记录新单词、短语和地道表达，让外语成为生活的一部分！
-  - title: 🗂️ 系统整理 (Stay Organized)
-    details: 按主题、难度分类，快速查找，随时复习，超高效！
-  - title: 🔍 深度讲解 (Deep Dive)
-    details: 拆解语法细节和易混点，帮你打下 solid foundation。
-  - title: ✍️ 写作提升 (Better Writing)
-    details: 收录写作小技巧和句型模板，让你的外语表达更 natural。
-  - title: 📖 阅读笔记 (Reading Notes)
-    details: 分享读书笔记与阅读心得，培养外语思维方式。
-  - title: 🎈 轻松学习 (Easy & Fun)
-    details: 页面清爽，内容 friendly，让学习变成一种小确幸！
+  - title: 查词汇
+    details: 语法术语、习语、商务术语等中英对照表。
+  - title: 练写作
+    details: 备忘录、邀请函、求职信等应用文的格式和例文。
+  - title: 看剧学英语
+    details: 开看前先了解剧情、人物和常见词。
+  - title: 日语听读
+    details: 初级 24 课，逐句原声、假名注音、中文译文和语法。
+  - title: 日语翻译练习
+    details: 看中文写日语，再显示参考答案。
+  - title: 小游戏
+    details: 猜单词游戏 Wordle。
 
 footer: Made with ❤️ by Emma | © 2025
 ---
 
-Hi there！👋 欢迎来到 **Emma Notes**！
+这里是 Emma 的语言学习笔记，目前有两门语言：
 
-这里是 Emma 女士用心整理的多语言学习站点。  
-从词汇、语法到听力、阅读和写作，按语言挑一个开始吧。✨
+- [English](/english/README.md)：词汇表、写作格式、美剧介绍和单词游戏
+- [Japanese](/japanese/README.md)：初级逐句听读和翻译练习
 
-- 🇬🇧 [English](/english/)：词汇表、写作模板、美剧和单词游戏
-- 🇯🇵 [Japanese](/japanese/)：逐句听读与翻译练习
-
-想了解更多？点这里 👉 [About Emma](/about.md)
+[关于 Emma](/about.md)

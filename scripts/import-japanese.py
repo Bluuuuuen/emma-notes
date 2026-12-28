@@ -3,56 +3,19 @@
 import argparse,base64,hashlib,html,json,re,shutil,os,tempfile
 from pathlib import Path
 
-STYLE="""<style>
-.jp-page { --jp-card: #fffefb; --jp-line: #e2dfd3; --jp-ink: #22302c; --jp-mut: #68736d; --jp-grn: #2f5d4b; --jp-acc: #b44a30; --jp-on: #fff; }
-[data-theme="dark"] .jp-page { --jp-card: #1f2422; --jp-line: #39423e; --jp-ink: #e4e7e2; --jp-mut: #9aa59e; --jp-grn: #7fc0a2; --jp-acc: #e58a72; --jp-on: #10201a; }
-.jp-intro { color: var(--jp-mut); }
-.jp-nav { display: flex; flex-wrap: wrap; gap: .5rem; }
-.jp-page .jp-nav a, .jp-page .jp-actions a { display: inline-block; padding: .25rem .8rem; border: 1px solid var(--jp-line); border-radius: 6px; background: var(--jp-card); color: var(--jp-ink); font-size: .8125rem; font-weight: 500; line-height: 1.7; text-decoration: none; }
-.jp-page .jp-nav a:hover, .jp-page .jp-actions a:hover { border-color: var(--jp-acc); color: var(--jp-acc); }
-.jp-page h2 { font-size: 1.15rem; border-bottom: 2px solid var(--jp-ink); }
-.jp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: .75rem; }
-.jp-card { display: flex; flex-direction: column; padding: .8rem 1.1rem; border: 1px solid var(--jp-line); border-radius: 10px; background: var(--jp-card); }
-.jp-card:hover, .jp-card:focus-within { border-color: var(--jp-acc); }
-.jp-page .jp-card .jp-lesson { flex: 1; display: block; color: var(--jp-ink); text-decoration: none; }
-.jp-num { display: block; font-size: .75rem; font-weight: 700; color: var(--jp-acc); }
-.jp-title { display: block; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Songti SC", serif; font-size: 1.2rem; font-weight: 500; line-height: 1.9; }
-.jp-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
-.jp-page .jp-actions a.jp-read, .jp-page .jp-nav a.jp-primary { background: var(--jp-grn); border-color: var(--jp-grn); color: var(--jp-on); }
-.jp-page .jp-actions a.jp-read:hover, .jp-page .jp-nav a.jp-primary:hover { background: var(--jp-acc); border-color: var(--jp-acc); color: var(--jp-on); }
-@media (max-width: 600px) { .jp-grid { grid-template-columns: minmax(0, 1fr); } }
-</style>"""
-
 COURSE='ja/beginner'  # <language>/<level>: used for lesson pages and data
+# The same Google Analytics tag as the site (docs/.vuepress/config.js); these static pages do not get it from there.
+ANALYTICS='''<script async src="https://www.googletagmanager.com/gtag/js?id=G-JCQ3D0V7TH"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JCQ3D0V7TH');</script>
+'''
 
-def render_page(base,titles,index):
- """Build the Japanese home page, grouping lessons by the units listed in the reader index."""
- titles=dict(titles);nav=[];sections=[]
- for i,(heading,body) in enumerate(re.findall(r'<section class="unit"><h2>(.*?)</h2>(.*?)</section>',index,re.S),1):
-  heading=' · '.join(heading.split())
+def unit_data(titles,index):
+ """Group lessons by the units listed in the reader index; the Japanese home page reads this."""
+ titles=dict(titles);units=[]
+ for heading,body in re.findall(r'<section class="unit"><h2>(.*?)</h2>(.*?)</section>',index,re.S):
   numbers=[int(n) for n in re.findall(r'href="lesson-(\d+)\.html"',body)]
-  cards='\n'.join(f'<div class="jp-card"><a class="jp-lesson" href="{base}/learn/{COURSE}/lesson-{n:02d}.html"><span class="jp-num">第 {n} 课</span><span class="jp-title" lang="ja">{html.escape(titles[n])}</span></a><div class="jp-actions"><a class="jp-read" href="{base}/learn/{COURSE}/lesson-{n:02d}.html" aria-label="第 {n} 课听读">▶ 听读</a><a href="{base}/learn/{COURSE}/translate-{n:02d}.html" aria-label="第 {n} 课翻译练习">翻译练习</a></div></div>' for n in numbers)
-  nav.append(f'<a href="#unit-{i}">第 {i} 单元</a>')
-  sections.append(f'<h2 id="unit-{i}">{heading}</h2>\n<div class="jp-grid">\n{cards}\n</div>')
- nav='\n'.join(nav);sections='\n'.join(sections)
- return f"""---
-title: Japanese
-sidebar: false
----
-
-# Japanese
-
-<div class="jp-page">
-<p class="jp-intro">初级 · 24 课逐句听读与翻译练习。<br>点“听读”逐句点读（原声、假名注音、中文译文、生词和语法）；翻译练习可逐题显示参考答案。</p>
-<nav class="jp-nav" aria-label="单元导航">
-<a class="jp-primary" href="{base}/learn/{COURSE}/index.html">听读目录</a>
-{nav}
-</nav>
-{sections}
-</div>
-
-{STYLE}
-"""
+  units.append({'title':heading.split(None,1)[-1].strip(),'lessons':[{'n':n,'title':titles[n]} for n in numbers]})
+ return json.dumps({'course':COURSE,'units':units},ensure_ascii=False,indent=1)+'\n'
 
 def write_changed(path,content):
  data=content.encode('utf-8') if isinstance(content,str) else content
@@ -144,6 +107,8 @@ def main():
   else:
    text=text.replace('<body class="idx">',f'<body class="idx"><header class="top"><a href="{base}/japanese/">Emma Notes · Japanese</a><a href="{base}/">网站首页</a></header>',1)
   text=text.replace('<a href="index.html">目录</a>','<a href="index.html">课程目录</a>',1)
+  if '</head>' not in text:raise ValueError(f'{path.name}: missing </head>')
+  text=text.replace('</head>',ANALYTICS+'</head>',1)
   # Hash the generated page, so style or timing changes also reload an open preview.
   digest=hashlib.sha256(text.encode('utf-8')).hexdigest()
   refresh="""<script>
@@ -164,7 +129,7 @@ setInterval(async()=>{try{const response=await fetch('import-manifest.json',{cac
   for lesson,_,question in questions:
    page=(output/f'translate-{int(lesson):02d}.html').read_text()
    assert question in html.unescape(re.sub('<[^>]*>','',page)),(lesson,question)
- write_changed(repo/'docs/japanese/README.md',render_page(base,titles,(output/'index.html').read_text()))
+ write_changed(repo/'docs/.vuepress/japanese-units.json',unit_data(titles,(output/'index.html').read_text()))
  write_changed(output/'import-manifest.json',json.dumps(manifest,ensure_ascii=False,indent=2))
  print('Imported 24 readers, 24 translation pages and 48 unchanged original audio tracks.')
 

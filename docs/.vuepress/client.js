@@ -1,19 +1,28 @@
 import { defineClientConfig } from 'vuepress/client'
 import EnglishHome from './components/EnglishHome.vue'
-import Article from './layouts/Article.vue'
-import Category from './layouts/Category.vue'
-import Tag from './layouts/Tag.vue'
-import Timeline from './layouts/Timeline.vue'
+import JapaneseHome from './components/JapaneseHome.vue'
+import GalleryArticles from './gallery/GalleryArticles.vue'
+import GalleryCategory from './gallery/GalleryCategory.vue'
+import GalleryLayout from './gallery/GalleryLayout.vue'
+import GalleryNotFound from './gallery/GalleryNotFound.vue'
+import GalleryTag from './gallery/GalleryTag.vue'
+import GalleryTimeline from './gallery/GalleryTimeline.vue'
+import { watchReading } from './reading.js'
 
 export default defineClientConfig({
-  enhance({ app }) {
+  enhance({ app, router }) {
     app.component('EnglishHome', EnglishHome)
+    app.component('JapaneseHome', JapaneseHome)
+    if (typeof window !== 'undefined') {
+      watchReading(router)
+    }
   },
-  // we provide some blog layouts
   layouts: {
-    Article,
-    Category,
-    Tag,
-    Timeline,
+    Layout: GalleryLayout,
+    NotFound: GalleryNotFound,
+    Article: GalleryArticles,
+    Category: GalleryCategory,
+    Tag: GalleryTag,
+    Timeline: GalleryTimeline,
   },
 })

@@ -5,9 +5,9 @@ category:
 tag:
   - Writing
   - 写作
-excerpt: <p>实用写作格式大全</p>
+excerpt: <p>邀请函、求职信、投诉信、通知、备忘录等格式和例文。PDF，7 页。</p>
 ---
 
-# ✍ Practical Writing Formats | 实用写作格式大全
+# 应用文格式
 
 <iframe src="/practical_writing.pdf" width="100%" height="800px" style="border: none;"></iframe>

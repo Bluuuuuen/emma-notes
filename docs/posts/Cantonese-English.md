@@ -5,10 +5,10 @@ category:
 tag:
   - Cantonese
   - 舶来词
-excerpt: <p>梳理英语中来自粤语的舶来词.</p>
+excerpt: <p>56 个进入英语的汉语词，如 dim sum、kowtow、typhoon。</p>
 ---
 
-# 💬 Cantonese-English | 英语中汉语舶来词对照
+# 英语里的汉语词
 
 | English Translation  | 中文对照                   |
 |----------------------|---------------------------|

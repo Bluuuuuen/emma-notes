@@ -17,7 +17,9 @@ export default defineUserConfig({
       gtag('js', new Date());
       gtag('config', 'G-JCQ3D0V7TH');
     `],
-    ['link', { rel: 'icon', href: '/favicon.ico' }]
+    ['link', { rel: 'icon', href: '/favicon.ico' }],
+    // Chinese serif for the two language pages. Loaded without blocking; system fonts show if it is unreachable.
+    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600&display=swap', media: 'print', onload: "this.media='all'" }]
   ],
   
   theme: defaultTheme({
@@ -35,7 +37,6 @@ export default defineUserConfig({
         },
       },
     },
-    logo: 'https://vuejs.press/images/hero.png',
 
     navbar: [
       '/',
