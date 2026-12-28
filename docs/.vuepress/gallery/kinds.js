@@ -1,8 +1,8 @@
 // Which design a page gets, and the painting that hangs on it.
-// All paintings: The Metropolitan Museum of Art, Open Access (CC0).
+// All paintings: The Metropolitan Museum of Art, Open Access (CC0). `about` is Emma's own photograph.
 export const PAINTINGS = {
   home: { img: '/gallery/home.jpg', artist: 'Johannes Vermeer', title: 'Young Woman with a Water Pitcher', year: 'c. 1662' },
-  about: { img: '/gallery/about.jpg', artist: 'Auguste Renoir', title: 'A Young Girl with Daisies', year: '1889' },
+  about: { img: '/gallery/about.jpg', artist: 'Auguste Renoir', title: 'A Young Girl with Daisies', year: '1889', back: { img: '/gallery/me.jpg', name: 'Emma' } },
   guide: { img: '/gallery/guide.jpg', artist: 'Camille Corot', title: 'A Woman Reading', year: '1869–70' },
   words: { img: '/gallery/words.jpg', artist: '朝鲜 · 佚名', title: '册架图屏风 Books and Scholars’ Possessions', year: '20 世纪初' },
   write: { img: '/gallery/write.jpg', artist: 'Master of the Female Half-Lengths', title: 'Mary Magdalen Writing a Letter', year: 'c. 1525–50' },

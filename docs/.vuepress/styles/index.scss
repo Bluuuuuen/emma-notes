@@ -227,8 +227,10 @@ a.gx-entry:hover strong { color: var(--gx-oxblood); }
   max-width: 640px;
   margin: 52px auto 0;
   text-align: center;
-  ul { margin: 10px 0; padding: 0; list-style: none; display: flex; justify-content: center; gap: 34px; }
-  li { font-family: var(--gx-latin), var(--gx-serif); font-size: 19px; }
+  ul { margin: 10px 0; padding: 0; list-style: none; display: flex; justify-content: center; gap: 40px; }
+  li { font-family: var(--gx-latin), var(--gx-serif); font-size: 19px; letter-spacing: .05em; }
+  // wide windows have room for each language on one line, still side by side
+  @media (min-width: 1100px) { ul { width: max-content; position: relative; left: 50%; transform: translateX(-50%); } li { white-space: nowrap; } }
 }
 .gx-home .vp-footer { max-width: 1080px; margin: 34px auto 0; padding: 22px 0 8px; border-top: 1px solid var(--gx-rule); font-size: 12.5px; letter-spacing: .1em; text-align: center; color: var(--gx-sepia); }
 

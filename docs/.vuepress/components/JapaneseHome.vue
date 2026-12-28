@@ -109,7 +109,7 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
 .ja-home.open { padding-right: 360px; }
 .ja-home.open .ja-col { flex: 1; }
 .ja-home.open .ja-col[aria-expanded='true'] { flex: 3.6; }
-.ja-page [vp-content] > p { font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif; font-size: .875rem; }
+.ja-page [vp-content] > div > p { font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif; font-size: .875rem; }
 .ja-sheet { position: absolute; top: 0; bottom: 0; right: 0; width: 360px; box-sizing: border-box; overflow-y: auto; padding: 24px 28px; background: #f6f0df; color: #24211b; transform: translateX(101%); visibility: hidden; transition: transform .8s cubic-bezier(.22, .8, .2, 1), visibility 0s .8s; }
 .ja-home.open .ja-sheet { transform: none; visibility: visible; transition: transform .8s cubic-bezier(.22, .8, .2, 1); }
 .ja-home .ja-close { position: absolute; right: 14px; top: 8px; font-size: 22px; color: #9a927f; }
