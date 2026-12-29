@@ -283,7 +283,15 @@ a.gx-entry:hover strong { color: var(--gx-oxblood); }
 }
 .gx-write .gx-sheet { padding-left: clamp(20px, 3vw, 48px); padding-right: clamp(20px, 3vw, 48px); }
 .gx-write .gx-sheet > *, .gx-play .gx-sheet > * { max-width: 860px; }
-.gx-write .gx-sheet [vp-content] iframe { display: block; width: 100%; height: 84vh; margin-top: 18px; border: 0; background: #fffdf8; box-shadow: var(--gx-shadow); }
+.gx-write .gx-sheet [vp-content] {
+  // the specimen letters and notices, set apart on a card
+  .sample { margin: 16px 0 26px; padding: 14px 24px; border: 1px solid var(--gx-rule); background: var(--gx-card); font-family: var(--gx-serif); overflow-wrap: break-word; }
+  .sample p { margin: 10px 0; }
+  .sample .right { text-align: right; }
+  .sample .left { text-align: left; }
+  .sample.center, .sample .center { text-align: center; }
+  h2 { scroll-margin-top: 80px; }
+}
 .gx-play .gx-sheet [vp-content] iframe { display: block; width: 100%; border: 1px solid var(--gx-rule); background: #fff; box-shadow: var(--gx-shadow); }
 // the post shrinks each game to 80%; let the shrunk frame fill the column
 .gx-play .gx-sheet [vp-content] { container-type: inline-size; }
@@ -507,7 +515,7 @@ $fixed: ".gx-play .gx-sheet [vp-content] div[style*='scale']:has(iframe[src$='pa
   .gx-card { padding: 8px 8px 12px; }
   .gx-card b { margin-top: 10px; font-size: 14px; line-height: 1.55; }
   .gx-card span { display: none; }
-  .gx-write .gx-sheet [vp-content] iframe { height: 62vh; }
+  .gx-write .gx-sheet [vp-content] .sample { padding: 10px 14px; }
   // a cast list on a phone reads better one entry under another than in three narrow columns
   .gx-shows .gx-text [vp-content] {
     table, tbody, tr, td { display: block; width: auto; }
