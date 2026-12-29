@@ -17,9 +17,8 @@ export default defineUserConfig({
       gtag('js', new Date());
       gtag('config', 'G-S7DJHSYSV7');
     `],
-    ['link', { rel: 'icon', href: '/favicon.ico' }],
-    // Chinese serif for the two language pages. Loaded without blocking; system fonts show if it is unreachable.
-    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600&display=swap', media: 'print', onload: "this.media='all'" }]
+    ['link', { rel: 'icon', href: '/favicon.ico' }]
+    // the Chinese web font is added by client.js, after the paintings
   ],
   
   theme: defaultTheme({
