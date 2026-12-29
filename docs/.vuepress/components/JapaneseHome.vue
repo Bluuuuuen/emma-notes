@@ -57,6 +57,7 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
 </script>
 
 <template>
+  <div class="ja-wrap">
   <div class="ja-home" :class="{ open: current }">
     <button
       v-for="(unit, i) in units"
@@ -69,10 +70,6 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
       <img :src="unit.image" :alt="unit.print" :style="{ objectPosition: `${unit.focus}% 50%` }" />
       <span><small>第{{ unit.number }}単元</small>{{ unit.short }}</span>
     </button>
-
-    <a class="ja-mark" :href="withBase('/learn/ja/beginner/review/index.html')">
-        <span>复习</span>
-      </a>
 
     <aside class="ja-sheet" :aria-label="current?.title">
       <template v-if="current">
@@ -93,6 +90,12 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
         </ol>
       </template>
     </aside>
+  </div>
+
+  <!-- beside the prints where the margin has room, a seal under them where it has not -->
+  <a class="ja-review" :href="withBase('/learn/ja/beginner/review/index.html')" aria-label="总复习">
+    <i></i><b lang="ja">総復習</b><em>→</em>
+  </a>
   </div>
 </template>
 
@@ -127,18 +130,26 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
 .ja-home li a { display: inline-block; margin-right: 8px; padding: 0 12px; border: 1px solid #bcb196; color: #24211b; font-size: 12.5px; font-weight: 400; text-decoration: none !important; }
 .ja-home li a.ja-read { background: #24211b; border-color: #24211b; color: #f3ecda; }
 .ja-home li a:hover { border-color: #a8392f; }
-.ja-page [vp-content] .ja-home a.ja-mark { position: absolute; z-index: 1; top: 0; left: calc((100% - 15px) * 5 / 6 + 15px); filter: drop-shadow(2px 3px 4px rgb(10 8 5 / .4)); text-decoration: none; transition: left .8s cubic-bezier(.22, .8, .2, 1); }
-.ja-page [vp-content] .ja-home.open a.ja-mark { left: calc((100% - 375px) * 7.6 / 8.6 + 15px); }
-.ja-page [vp-content] .ja-home.open:has(> .ja-col:nth-of-type(6)[aria-expanded='true']) a.ja-mark { left: calc((100% - 375px) * 5 / 8.6 + 15px); }
-.ja-mark span { display: block; writing-mode: vertical-rl; padding: 12px 2px 22px; background: #f3ead6; color: #26221b; font-size: 14px; font-weight: 500; line-height: 1.6; letter-spacing: .2em; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 10px), 0 100%); border-top: 4px solid #a8392f; transition: background-color .3s, color .3s; }
-.ja-mark:hover span, .ja-mark:focus-visible span { background: #a8392f; color: #f8f1e0; }
+.ja-wrap { position: relative; }
+.ja-page [vp-content] a.ja-review { position: absolute; top: 0; left: calc(100% + 28px); display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--vp-c-text); font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif; text-decoration: none; }
+.ja-review i { width: 1px; height: 70px; background: #8d7f62; transition: height .5s cubic-bezier(.22, .8, .2, 1); }
+.ja-review b { writing-mode: vertical-rl; font-size: 19px; font-weight: 600; letter-spacing: .5em; transition: color .3s; }
+.ja-review em { font-style: normal; font-size: 16px; color: #a8392f; }
+.ja-review:hover i, .ja-review:focus-visible i { height: 92px; }
+.ja-review:hover b, .ja-review:focus-visible b { color: #a8392f; }
+@media (max-width: 1229px) {
+  .ja-page [vp-content] a.ja-review { position: static; justify-content: center; width: 52px; height: 52px; margin: 14px 2px 0 auto; border-radius: 5px; background: #a3362c; color: #f4ead5; box-shadow: inset 0 0 0 2px #a3362c, inset 0 0 0 3px #eaddc2, 0 1px 2px rgb(0 0 0 / .3); transform: rotate(-2deg); }
+  .ja-review i, .ja-review em { display: none; }
+  /* a seal carries the last two characters */
+  .ja-review b { font-size: 0; }
+  .ja-review b::after { content: '復習'; font-size: 19px; font-weight: 700; line-height: 1.2; letter-spacing: .06em; }
+  .ja-review:hover b, .ja-review:focus-visible b { color: inherit; }
+}
 @media (max-width: 860px) {
   .ja-home, .ja-home.open { flex-wrap: wrap; height: auto; padding: 0; gap: 2px; }
   .ja-home .ja-col, .ja-home.open .ja-col, .ja-home .ja-col:hover, .ja-home.open .ja-col[aria-expanded='true'] { flex: 1; height: 360px; }
   .ja-col span { left: 50%; transform: translateX(-50%); bottom: 10px; padding: 10px 3px; font-size: 14px; }
   .ja-col small { display: none; }
-  .ja-page [vp-content] .ja-home.ja-home a.ja-mark { left: calc((100% - 10px) * 5 / 6 + 10px); }
-  .ja-mark span { padding: 8px 0 18px; font-size: 12px; }
   .ja-sheet { position: relative; display: none; flex-basis: 100%; width: auto; transform: none; }
   .ja-home.open .ja-sheet { display: block; }
 }
