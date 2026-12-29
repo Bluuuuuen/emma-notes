@@ -4,7 +4,6 @@ import VPAutoLink from '@theme/VPAutoLink.vue'
 import VPHomeFooter from '@theme/VPHomeFooter.vue'
 import { computed } from 'vue'
 import { Content, RouteLink, usePageFrontmatter, useSiteData, withBase } from 'vuepress/client'
-import { openFeedback } from './feedback.js'
 import Plate from './Plate.vue'
 import Daily from './Daily.vue'
 
@@ -30,7 +29,7 @@ const features = computed(() => (frontmatter.value.features ?? []).map((f) => ({
 <template>
   <main class="vp-page gx gx-home">
     <section class="gx-hero">
-      <Plate kind="home" />
+      <Plate kind="home" note="点击画作，翻看今日一语" :more="{ text: '全部习语 →', link: '/posts/idioms.html' }"><Daily /></Plate>
       <header class="gx-title">
         <p class="gx-overline">手记</p>
         <h1>{{ site.title }}</h1>
@@ -58,11 +57,9 @@ const features = computed(() => (frontmatter.value.features ?? []).map((f) => ({
           <span>{{ f.details }}</span>
         </component>
       </div>
-      <Daily />
       <div class="gx-intro" vp-content><Content /></div>
       <VPHomeFooter />
       <p class="gx-keep">可将本站添加到手机主屏幕：在浏览器菜单中选择“添加到主屏幕”。</p>
-      <p class="gx-suggest"><button type="button" @click="openFeedback">意见箱</button></p>
     </section>
   </main>
 </template>
@@ -70,6 +67,4 @@ const features = computed(() => (frontmatter.value.features ?? []).map((f) => ({
 <style>
 .gx-keep { display: none; margin: 18px 0 10px; text-align: center; font-size: 12px; color: var(--gx-sepia); }
 @media (hover: none) and (display-mode: browser) { .gx-keep { display: block; } }
-.gx-suggest { margin: 4px 0 0; text-align: center; }
-.gx-suggest button { padding: 4px 2px; border: 0; border-bottom: 1px solid var(--gx-oxblood); background: none; color: var(--gx-oxblood); font-family: var(--gx-serif); font-size: 13px; letter-spacing: .3em; cursor: pointer; }
 </style>

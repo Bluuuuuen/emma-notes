@@ -6,7 +6,6 @@ import { computed, watchEffect } from 'vue'
 import { usePageData, usePageFrontmatter } from 'vuepress/client'
 import GalleryArticle from './GalleryArticle.vue'
 import GalleryHome from './GalleryHome.vue'
-import Rights from './Rights.vue'
 import { kindOf } from './kinds.js'
 
 const page = usePageData()
@@ -25,7 +24,6 @@ watchEffect(() => {
       <GalleryHome v-if="kind === 'home'" />
       <VPPage v-else-if="plainPage" :key="page.path" />
       <GalleryArticle v-else :key="page.path" :kind="kind" />
-      <Rights v-if="!plainPage" />
     </template>
   </ParentLayout>
 </template>

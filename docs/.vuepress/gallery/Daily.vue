@@ -1,7 +1,6 @@
 <script setup>
 // One idiom a day, read from the idioms post itself so the two never differ.
 import { computed, onMounted, ref } from 'vue'
-import { RouteLink } from 'vuepress/client'
 import source from '../../posts/idioms.md?raw'
 
 const rows = source.split('\n')
@@ -20,18 +19,15 @@ const today = computed(() => (day.value === null || !rows.length ? null : rows[(
 </script>
 
 <template>
-  <aside v-if="today" class="gx-daily">
-    <h2>今日一语</h2>
-    <p lang="en">{{ today.en }}</p>
-    <p>{{ today.zh }}</p>
-    <RouteLink to="/posts/idioms.html">全部习语 →</RouteLink>
-  </aside>
+  <template v-if="today">
+    <span class="gx-daily-head">今日一语</span>
+    <span class="gx-daily-en" lang="en">{{ today.en }}</span>
+    <span class="gx-daily-zh">{{ today.zh }}</span>
+  </template>
 </template>
 
 <style>
-.gx-daily { max-width: 620px; margin: 36px auto 8px; padding: 22px 24px; text-align: center; border-block: 1px solid var(--gx-rule); }
-.gx-daily h2 { margin: 0 0 10px; border: 0; font: 500 12px var(--gx-serif); letter-spacing: .5em; color: var(--gx-sepia); }
-.gx-daily p { margin: 4px 0; }
-.gx-daily p[lang='en'] { font-family: var(--gx-latin), var(--gx-serif); font-style: italic; font-size: 24px; color: var(--gx-oxblood); }
-.gx-daily a { display: inline-block; margin-top: 10px; font-size: 12px; letter-spacing: .2em; color: var(--gx-sepia); }
+.gx-daily-head { font-size: 13px; letter-spacing: .5em; text-indent: .5em; opacity: .7; }
+.gx-daily-en { font-family: var(--gx-latin), var(--gx-serif); font-style: italic; font-size: clamp(24px, 3.2vw, 40px); line-height: 1.35; color: var(--gx-oxblood); }
+.gx-daily-zh { font-size: clamp(16px, 1.6vw, 20px); }
 </style>

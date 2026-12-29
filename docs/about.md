@@ -22,3 +22,7 @@ Contact Emma: ***wencan.wang.25@qq.com***
 ---
 
 > Keep going, keep glowing! 🌈
+
+---
+
+© Emma · 原创内容依 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 授权 · [更新记录](/updates.html)
