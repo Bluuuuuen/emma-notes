@@ -9,6 +9,7 @@ import GalleryNotFound from './gallery/GalleryNotFound.vue'
 import GalleryTag from './gallery/GalleryTag.vue'
 import GalleryTimeline from './gallery/GalleryTimeline.vue'
 import { PAINTINGS } from './gallery/kinds.js'
+import { ownArt } from './gallery/page-art.js'
 import { watchReading } from './reading.js'
 import { turnPages } from './turning.js'
 
@@ -36,6 +37,18 @@ function afterPainting() {
   setTimeout(next, 3000)
 }
 
+// The other pages' own pictures are too many to fetch ahead: each is asked for when a link to its page
+// is pointed at (or touched), a moment before the page is turned.
+const asked = new Set()
+function warm(event) {
+  const link = event.target.closest?.('a[href]')
+  if (!link || link.origin !== location.origin) return
+  const art = ownArt(link.pathname)
+  if (!art || asked.has(art.img)) return
+  asked.add(art.img)
+  new Image().src = withBase(art.img)
+}
+
 export default defineClientConfig({
   enhance({ app, router }) {
     app.component('EnglishHome', EnglishHome)
@@ -43,6 +56,7 @@ export default defineClientConfig({
     if (typeof window !== 'undefined') {
       watchReading(router)
       turnPages(router)
+      addEventListener('pointerover', warm, { passive: true })
       if (document.readyState === 'complete') afterPainting()
       else addEventListener('load', afterPainting, { once: true })
     }

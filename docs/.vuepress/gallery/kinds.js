@@ -29,11 +29,11 @@ export const KIND_NAME = {
 
 // a detail of its own for each post that shares a painting with others
 const POST_ART = {
-  idioms: 'p-idioms',
+  idioms: 'd-idioms',
   '语法词词典用词汇编': 'p-grammar',
-  'BEC 商务英语': 'p-bec',
-  'Cantonese-English': 'p-cantonese',
-  memo: 'p-memo',
+  'BEC 商务英语': 'd-bec',
+  'Cantonese-English': 'd-cantonese',
+  memo: 'd-memo',
   'pratical-writing-formats': 'p-formats',
 }
 export const detailOf = (path, kind) => POST_ART[decodeURIComponent(path).replace(/^.*\/|\.html$/g, '')] ?? `v-${kind}`

@@ -7,12 +7,15 @@ import { computed, onMounted, ref } from 'vue'
 import { RouteLink, useRoutePath, useRouter } from 'vuepress/client'
 import Plate from './Plate.vue'
 import { CATEGORY_KIND, KIND_NAME } from './kinds.js'
+import { ownArt } from './page-art.js'
 
 defineProps({ en: String, zh: String })
 const route = useRoutePath()
 const router = useRouter()
 const categories = useBlogCategory('category')
 const labels = ref(null)
+// a different picture for every category, tag and list
+const own = computed(() => ownArt(route.value))
 
 const ORDER = ['words', 'write', 'shows', 'play']
 const label = (name) => KIND_NAME[CATEGORY_KIND[name]]?.zh ?? name
@@ -43,7 +46,7 @@ onMounted(() => { document.documentElement.dataset.gx = 'index' })
   <ParentLayout>
     <template #page>
       <main class="vp-page gx gx-index">
-        <div class="gx-stage gx-landscape"><Plate kind="index" /></div>
+        <div class="gx-stage gx-landscape"><Plate kind="index" :own="own" /></div>
         <div class="gx-paper gx-catalogue">
           <header>
             <p class="gx-kicker"><i>{{ en }}</i>{{ zh }}</p>
