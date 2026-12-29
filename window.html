@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Emma Notes · 窗影移光 · 四时</title>
 <style>
-:root{--art:url(window/art-2de3d836.jpg);--cn:'Noto Serif SC','Source Han Serif SC','Songti SC',serif;--serif:'Bodoni 72',Didot,'Hoefler Text',var(--cn)}
+:root{--art:url(window/art-f515052b.webp);--cn:'Noto Serif SC','Source Han Serif SC','Songti SC',serif;--serif:'Bodoni 72',Didot,'Hoefler Text',var(--cn)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:#2a241d}
 body{color:#e9e3d6;font:15px/1.7 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -23,7 +23,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #tex{position:absolute;z-index:1;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.5;
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.013 .019' numOctaves='3' seed='4' stitchTiles='stitch' result='a'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='9' stitchTiles='stitch' result='b'/%3E%3CfeBlend in='a' in2='b' mode='overlay' result='c'/%3E%3CfeColorMatrix in='c' values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23n)'/%3E%3C/svg%3E")}
 #art{position:relative;z-index:3;flex:none;overflow:hidden;width:var(--w);height:var(--h);cursor:default}
-#art img{position:absolute;left:-1.2%;top:-1.2%;width:102.4%;height:102.4%;max-width:none;object-fit:cover;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 98.5%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 98.5%,transparent)}
+#art img{background:url(data:image/webp;base64,UklGRvIBAABXRUJQVlA4IOYBAABwCgCdASowADIAPrVMoEunJCMhqrgMAOAWiUAWyPjxxkmfbzIe9SSZODcMR9+5Ur+v5XTCOyvev7rk/tHYFBlfkOFBgPQQ4N2XOV6aXx7BhF+ZzlTN3Be/U3zSPAD+2RDlqh9x6XUWmj1xSDDDOCenXWQQmGkM6eEGpSh1zSuXNUwtVfPMk2Km6VwvBEuI7f8HsMB0APWy8hMFzZVrGt1Bc5FEC+MHEpyF+AnV9J5yeQVBEEZa3eqGDa4cbSf2UrGD9SW/2bGeyt9EeqDA8jYF7EXJ+romzS785F0WTk/YRnDufV6mAaFNmXPRiKkSwo9BNnvC4cWfUZ/86uXXC1oof2sRpPRtPJ1oOKo23VjOVmhLAAmYM5LBKOX4sL5W1FvNhO7vPheV8tXhyfUk/RQyDbenLw+SDpuJzNB+L4CGtlOgwkHpRCDcgkupMN8DW3GHrQKb8CEqajj8pGnPPYJ6Lu5XB+M3Tka7sVRvoOEAjgwt5c4m5PomETdoUxavu2ZHSPrrdbJBlhnJTgpSWdM9w55zU2LbVNfZzl9Fx4F3FnvLbRlNscTJm8ojn8Rrg+Xkcmz0XZ8hEdsFnAQDOrz69S3mrCtmlVVm/oFb/hx2ecgVLoEOc2cUeey450EfwduJPGZAAAA=) center/cover;color:transparent;position:absolute;left:-1.2%;top:-1.2%;width:102.4%;height:102.4%;max-width:none;object-fit:cover;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 98.5%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 98.5%,transparent)}
 #veil{position:absolute;top:0;pointer-events:none}
 
 /* the light itself, drawn on the room's own picture: the room in the window's sky light; the sun as a gain on it (colour-dodge, so the
@@ -149,15 +149,17 @@ html.phone,html.phone body{overflow:auto}
 @media(max-width:1180px){#credit{display:none}}
 .phone #bar{padding:0 16px;background:linear-gradient(rgba(20,16,12,.92),rgba(20,16,12,0))}
 .phone #credit{display:none}
+#stage.waiting{background:#2a241d url(data:image/webp;base64,UklGRvIBAABXRUJQVlA4IOYBAABwCgCdASowADIAPrVMoEunJCMhqrgMAOAWiUAWyPjxxkmfbzIe9SSZODcMR9+5Ur+v5XTCOyvev7rk/tHYFBlfkOFBgPQQ4N2XOV6aXx7BhF+ZzlTN3Be/U3zSPAD+2RDlqh9x6XUWmj1xSDDDOCenXWQQmGkM6eEGpSh1zSuXNUwtVfPMk2Km6VwvBEuI7f8HsMB0APWy8hMFzZVrGt1Bc5FEC+MHEpyF+AnV9J5yeQVBEEZa3eqGDa4cbSf2UrGD9SW/2bGeyt9EeqDA8jYF7EXJ+romzS785F0WTk/YRnDufV6mAaFNmXPRiKkSwo9BNnvC4cWfUZ/86uXXC1oof2sRpPRtPJ1oOKo23VjOVmhLAAmYM5LBKOX4sL5W1FvNhO7vPheV8tXhyfUk/RQyDbenLw+SDpuJzNB+L4CGtlOgwkHpRCDcgkupMN8DW3GHrQKb8CEqajj8pGnPPYJ6Lu5XB+M3Tka7sVRvoOEAjgwt5c4m5PomETdoUxavu2ZHSPrrdbJBlhnJTgpSWdM9w55zU2LbVNfZzl9Fx4F3FnvLbRlNscTJm8ojn8Rrg+Xkcmz0XZ8hEdsFnAQDOrz69S3mrCtmlVVm/oFb/hx2ecgVLoEOc2cUeey450EfwduJPGZAAAA=) center/auto 100% no-repeat}
+@media(max-width:759px){#stage.waiting{background-position:center 44px;background-size:min(100%,560px) auto}}
 </style>
 <body>
-<div id="stage">
+<div id="stage" class="waiting">
  <header id="bar"><a id="method" href="#method">学习方法</a><b>Emma Notes</b><span>英语 · 静物</span><nav id="hours" aria-label="时辰与光"></nav></header>
  <div id="world">
   <div id="room">
    <div class="side left"></div>
    <div id="tex"></div>
-   <div id="art"><img src="window/art-2de3d836.jpg" alt="Henri Fantin-Latour 的静物画：桌上的紫菀、葡萄、梨和苹果"></div>
+   <div id="art"><img src="window/art-f515052b.webp" alt="Henri Fantin-Latour 的静物画：桌上的紫菀、葡萄、梨和苹果"></div>
    <img id="plate" alt="" aria-hidden="true">
    <canvas id="dodge" aria-hidden="true"></canvas>
    <img id="dodgeS" alt="" aria-hidden="true">
@@ -650,13 +652,16 @@ const useHour=(h,set)=>{if(!set)return;imgs=set;plate.src=AS[h].A;dodgeS.src=AS[
 // the candle's pictures are only needed by night, so only night fetches them
 let candleOnce;
 const loadCandle=()=>candleOnce||(candleOnce=Promise.all([load(CAND.sprite),load(CAND.geo),load(CAND.nrm),load(CAND.occ),load(CAND.alb)]).then(([spr,geo,nrm,occ,alb])=>candleInit({spr,geo,nrm,occ,alb})));
-// the picture, the names and the greeting come up at once; the light's pictures follow and slot in
-document.fonts.ready.then(()=>{
+// the picture, the names and the greeting come up at once; the light's pictures wait for the painting, then slot in
+addEventListener('DOMContentLoaded',()=>{
  start();window.__onready&&window.__onready();
+ const painted=()=>stage.classList.remove('waiting');
+ if(img.complete)painted();else img.addEventListener('load',painted,{once:true});
  const first=hr;
  if(!wide)return;
- if(first==='night')loadCandle();
- loadHour(first).then(set=>{if(hr===first&&!dctx){useHour(first,set);lastRun=1e9}})});
+ const light=()=>{if(first==='night')loadCandle();
+  loadHour(first).then(set=>{if(hr===first&&!dctx){useHour(first,set);lastRun=1e9}})};
+ if(img.complete)light();else{img.addEventListener('load',light,{once:true});img.addEventListener('error',light,{once:true})}});
 </script>
 <script>
 (()=>{let queue=[],ready=false;
