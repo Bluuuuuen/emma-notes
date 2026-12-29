@@ -53,12 +53,23 @@ function watchNetwork(router) {
   })
 }
 
+// One count per page opened, sent to our own feedback server: the path only, nothing about the visitor.
+// The Japanese lesson pages are plain files outside the app; sw.js counts those.
+function countVisits(router) {
+  if (location.hostname !== 'emmanotes.fyi') return
+  router.afterEach((to, from) => {
+    if (from.matched.length && to.path === from.path) return
+    navigator.sendBeacon?.('https://feedback.emmanotes.fyi/visit', new URL(withBase(to.path), location.origin).pathname)
+  })
+}
+
 export default defineClientConfig({
   enhance({ app, router }) {
     app.component('EnglishHome', EnglishHome)
     app.component('JapaneseHome', JapaneseHome)
     if (typeof window !== 'undefined') {
       watchReading(router)
+      countVisits(router)
       turnPages(router)
       watchNetwork(router)
       if (document.readyState === 'complete') afterPainting()

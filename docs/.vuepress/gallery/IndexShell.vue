@@ -6,6 +6,7 @@ import { useBlogCategory } from '@vuepress/plugin-blog/client'
 import { computed, onMounted, ref } from 'vue'
 import { RouteLink, useRoutePath, useRouter } from 'vuepress/client'
 import Plate from './Plate.vue'
+import Rights from './Rights.vue'
 import { CATEGORY_KIND, KIND_NAME } from './kinds.js'
 
 defineProps({ en: String, zh: String })
@@ -56,6 +57,7 @@ onMounted(() => { document.documentElement.dataset.gx = 'index' })
           <slot />
         </div>
       </main>
+      <Rights />
     </template>
   </ParentLayout>
 </template>

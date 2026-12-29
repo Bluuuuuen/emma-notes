@@ -10,5 +10,10 @@ self.addEventListener('activate', (event) => {
 })
 self.addEventListener('fetch', (event) => {
   if (event.request.mode !== 'navigate') return
+  // the lesson pages carry no script of ours, so they are counted here (see countVisits in client.js)
+  const { hostname, pathname } = new URL(event.request.url)
+  if (hostname === 'emmanotes.fyi' && pathname.startsWith('/learn/')) {
+    event.waitUntil(fetch('https://feedback.emmanotes.fyi/visit', { method: 'POST', mode: 'no-cors', body: pathname }).catch(() => {}))
+  }
   event.respondWith(fetch(event.request).catch(() => caches.match('/offline.html').then((page) => page || Response.error())))
 })

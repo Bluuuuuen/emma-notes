@@ -17,7 +17,9 @@ export default defineUserConfig({
       gtag('js', new Date());
       gtag('config', 'G-S7DJHSYSV7');
     `],
-    ['link', { rel: 'icon', href: '/favicon.ico' }]
+    ['link', { rel: 'icon', href: '/favicon.ico' }],
+    ['link', { rel: 'apple-touch-icon', href: '/icon-180.png' }],
+    ['link', { rel: 'manifest', href: '/manifest.webmanifest' }]
     // the Chinese web font is added by client.js, after the paintings
   ],
   
