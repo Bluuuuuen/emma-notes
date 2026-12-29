@@ -10,6 +10,7 @@ import GalleryTag from './gallery/GalleryTag.vue'
 import GalleryTimeline from './gallery/GalleryTimeline.vue'
 import { PAINTINGS } from './gallery/kinds.js'
 import { watchReading } from './reading.js'
+import { turnPages } from './turning.js'
 
 // The paintings come first. The Chinese web font (1–3 MB a page) is asked for only when the page and its
 // painting are in; then the other pages' paintings are fetched one at a time, so that turning to them does
@@ -41,6 +42,7 @@ export default defineClientConfig({
     app.component('JapaneseHome', JapaneseHome)
     if (typeof window !== 'undefined') {
       watchReading(router)
+      turnPages(router)
       if (document.readyState === 'complete') afterPainting()
       else addEventListener('load', afterPainting, { once: true })
     }

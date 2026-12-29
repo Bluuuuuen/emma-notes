@@ -529,7 +529,14 @@ $fixed: ".gx-play .gx-sheet [vp-content] div[style*='scale']:has(iframe[src$='pa
 @media (prefers-reduced-motion: reduce) { .gx-button { transition: none; } }
 
 /* pages ease into each other: the old one lifts away, the new one settles in */
-.gx { animation: gx-in .7s cubic-bezier(.22, .8, .2, 1) backwards; transition: opacity .3s ease, transform .3s ease; }
-.gx.gx-leaving { opacity: 0; transform: translateY(-8px); }
-@keyframes gx-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .gx { animation: none; transition: none; } }
+// ---------- turning pages (turning.js) ----------
+// The old screen dissolves into the new one. Nothing fades up from the bare paper: that flashed white
+// between the dark pages.
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: .45s; animation-timing-function: ease; }
+// The navbar is laid out on the whole window's width, so its words sit in the same place whether or not a
+// page has a scrollbar; otherwise they would show doubled while one page dissolves into the next.
+.vp-theme-container .vp-navbar { right: auto; width: 100vw; }
+img.gx-late { opacity: 0 !important; }
+img.gx-arrived { animation: gx-arrive .6s ease; }
+@keyframes gx-arrive { from { opacity: 0; } }

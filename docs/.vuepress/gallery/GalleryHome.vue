@@ -3,22 +3,12 @@
 import VPAutoLink from '@theme/VPAutoLink.vue'
 import VPHomeFooter from '@theme/VPHomeFooter.vue'
 import { computed } from 'vue'
-import { Content, RouteLink, usePageFrontmatter, useRouter, useSiteData, withBase } from 'vuepress/client'
+import { Content, RouteLink, usePageFrontmatter, useSiteData, withBase } from 'vuepress/client'
 import { openFeedback } from './feedback.js'
 import Plate from './Plate.vue'
 
 const frontmatter = usePageFrontmatter()
 const site = useSiteData()
-const router = useRouter()
-
-// leaving for another page: this one eases out first, the next eases in (styles: .gx-leaving, gx-in)
-function leave(event, to) {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.button) return
-  event.preventDefault()
-  event.stopImmediatePropagation()
-  document.querySelector('.gx-home')?.classList.add('gx-leaving')
-  setTimeout(() => router.push(to), 300)
-}
 
 // the buttons keep their words; the flag and star emoji are left off
 const plainText = (text) => text.replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}‍️]/gu, '').trim()
@@ -59,7 +49,7 @@ const features = computed(() => (frontmatter.value.features ?? []).map((f) => ({
           v-for="(f, i) in features"
           :key="f.title"
           class="gx-entry"
-          v-bind="f.entry ? { to: f.entry[1], onClickCapture: (e) => leave(e, f.entry[1]) } : {}"
+          v-bind="f.entry ? { to: f.entry[1] } : {}"
         >
           <img v-if="f.entry" :src="withBase(`/gallery/${f.entry[0]}.jpg`)" alt="" />
           <em v-if="f.entry">{{ f.entry[2] }}</em>
