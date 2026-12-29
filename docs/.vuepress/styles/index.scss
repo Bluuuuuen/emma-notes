@@ -315,8 +315,7 @@ $fixed: ".gx-play .gx-sheet [vp-content] div[style*='scale']:has(iframe[src$='pa
   justify-content: center;
   padding: 34px 24px 20px;
   background: radial-gradient(90% 140% at 50% 0, var(--gx-wall-hi), var(--gx-wall) 72%);
-  // as wide as the page allows, but never taller than a tapestry on a wall
-  .gx-plate { width: 100%; max-width: min(1320px, calc(min(56vh, 500px) * var(--ratio, 4))); }
+  .gx-plate { max-width: 1320px; }
   .gx-plate img { width: 100%; }
 }
 .gx-book, .gx-programme {
@@ -352,15 +351,6 @@ $fixed: ".gx-play .gx-sheet [vp-content] div[style*='scale']:has(iframe[src$='pa
   .gx-plate img { max-height: min(64vh, 620px); }
 }
 .gx-landscape .gx-plate img { max-height: min(46vh, 460px); }
-// The index pages hang a different picture each: the label keeps to the picture's width, and the wall
-// keeps one height, so that the names below do not jump as they are chosen.
-.gx-index .gx-stage {
-  .gx-plate img { margin-inline: auto; }
-  .gx-plate figcaption { width: 0; min-width: 100%; }
-}
-@media (min-width: 720px) {
-  .gx-index .gx-stage { align-items: center; min-height: calc(min(46vh, 460px) + 150px); }
-}
 .gx-posterbar { display: flex; align-items: center; gap: 6px; }
 .gx-poster { display: block; flex: 1; min-width: 0; width: 100%; height: auto; box-shadow: var(--gx-shadow); }
 .gx-turn {
@@ -517,7 +507,7 @@ $fixed: ".gx-play .gx-sheet [vp-content] div[style*='scale']:has(iframe[src$='pa
   .gx-entry { grid-template-columns: 84px minmax(0, 1fr); column-gap: 16px; }
   .gx-entry img { width: 84px; height: 84px; }
   .gx-frieze { justify-content: flex-start; overflow-x: auto; padding: 22px 16px 16px; }
-  .gx-frieze .gx-plate { flex: none; width: auto; max-width: none; }
+  .gx-frieze .gx-plate { flex: none; max-width: none; }
   .gx-frieze .gx-plate img { width: auto; height: 200px; max-width: none; }
   .gx-catalogue { padding: 28px 18px 48px; }
   .gx-tabs { gap: 22px; }

@@ -1,25 +1,24 @@
 <script setup>
 // A painting hung whole on the wall, with a museum label under it. Never cropped.
 // A painting with a `back` turns over on click and shows the picture behind it.
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import { withBase } from 'vuepress/client'
 import { PAINTINGS } from './kinds.js'
 
-// `own` is the picture of this one page (page-art.js); without it the section's painting hangs
-const props = defineProps({ kind: { type: String, required: true }, own: { type: Object, default: undefined } })
-const art = computed(() => props.own ?? PAINTINGS[props.kind])
+const props = defineProps({ kind: { type: String, required: true } })
+const art = PAINTINGS[props.kind]
 const turned = ref(false)
 </script>
 
 <template>
-  <figure class="gx-plate" :style="art.ratio && { '--ratio': art.ratio }">
+  <figure class="gx-plate">
     <button v-if="art.back" type="button" class="gx-flip" :class="{ turned }" :aria-pressed="turned" aria-label="翻转画作" @click="turned = !turned">
       <span class="gx-leaf">
         <img :src="withBase(art.img)" :alt="`${art.artist}，${art.title}`" :aria-hidden="turned" />
         <span class="gx-verso"><img :src="withBase(art.back.img)" :alt="art.back.name" :aria-hidden="!turned" /></span>
       </span>
     </button>
-    <img v-else :key="art.img" :src="withBase(art.img)" :alt="`${art.artist}，${art.title}`" />
+    <img v-else :src="withBase(art.img)" :alt="`${art.artist}，${art.title}`" />
     <figcaption>
       <template v-if="turned">{{ art.back.name }}</template>
       <template v-else>{{ art.artist }}<br /><i>{{ art.title }}</i>, {{ art.year }}</template>

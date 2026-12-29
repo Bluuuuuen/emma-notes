@@ -7,7 +7,6 @@ import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { Content, RouteLink, onContentUpdated, usePageData, usePageFrontmatter, withBase } from 'vuepress/client'
 import Plate from './Plate.vue'
 import { KIND_NAME, PAINTINGS, categoryOf, day, plain, short } from './kinds.js'
-import { ownArt } from './page-art.js'
 
 const props = defineProps({ kind: { type: String, required: true } })
 const page = usePageData()
@@ -15,7 +14,6 @@ const frontmatter = usePageFrontmatter()
 const categories = useBlogCategory('category')
 
 const art = PAINTINGS[props.kind] ? props.kind : 'index'
-const own = ownArt(page.value.path)
 const name = KIND_NAME[props.kind]
 const isPost = computed(() => decodeURIComponent(page.value.path).startsWith('/posts/'))
 const meta = computed(() => [day(frontmatter.value.date), ...[].concat(frontmatter.value.tag ?? [])].filter(Boolean))
@@ -66,7 +64,7 @@ watch(query, search)
   <main class="vp-page gx" :class="`gx-${kind}`">
     <!-- 查词汇: the scholar's screen as a frieze, the list as a dictionary -->
     <template v-if="kind === 'words'">
-      <div class="gx-frieze"><Plate kind="words" :own="own" /></div>
+      <div class="gx-frieze"><Plate kind="words" /></div>
       <div class="gx-paper gx-book">
         <aside class="gx-margin">
           <p class="gx-kicker"><i>{{ name.en }}</i>{{ name.zh }}</p>
@@ -129,7 +127,7 @@ watch(query, search)
     <div v-else class="gx-split">
       <aside class="gx-wall">
         <div class="gx-hang">
-          <Plate :kind="art" :own="own" />
+          <Plate :kind="art" />
         </div>
       </aside>
       <article class="gx-paper gx-sheet">

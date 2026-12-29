@@ -9,7 +9,6 @@ import GalleryNotFound from './gallery/GalleryNotFound.vue'
 import GalleryTag from './gallery/GalleryTag.vue'
 import GalleryTimeline from './gallery/GalleryTimeline.vue'
 import { PAINTINGS } from './gallery/kinds.js'
-import { ownArt } from './gallery/page-art.js'
 import { watchReading } from './reading.js'
 import { turnPages } from './turning.js'
 
@@ -37,16 +36,21 @@ function afterPainting() {
   setTimeout(next, 3000)
 }
 
-// The other pages' own pictures are too many to fetch ahead: each is asked for when a link to its page
-// is pointed at (or touched), a moment before the page is turned.
-const asked = new Set()
-function warm(event) {
-  const link = event.target.closest?.('a[href]')
-  if (!link || link.origin !== location.origin) return
-  const art = ownArt(link.pathname)
-  if (!art || asked.has(art.img)) return
-  asked.add(art.img)
-  new Image().src = withBase(art.img)
+// Without a network the site shows offline.html (see public/sw.js). A turn of page inside the site asks for
+// no new document, so when there is no network it is made into an ordinary page load.
+function watchNetwork(router) {
+  if (!navigator.serviceWorker || __VUEPRESS_DEV__) return
+  const register = () => navigator.serviceWorker.register(withBase('/sw.js')).catch(() => {})
+  if (document.readyState === 'complete') register()
+  else addEventListener('load', register, { once: true })
+  router.beforeEach((to, from) => {
+    if (navigator.onLine || !navigator.serviceWorker.controller || !from.matched.length || to.path === from.path) return
+    // going back, the address has already changed: load it again; going on, go there
+    const url = new URL(withBase(to.fullPath), location.origin)
+    if (decodeURI(url.pathname) === decodeURI(location.pathname)) location.reload()
+    else location.assign(url)
+    return new Promise(() => {})
+  })
 }
 
 export default defineClientConfig({
@@ -56,7 +60,7 @@ export default defineClientConfig({
     if (typeof window !== 'undefined') {
       watchReading(router)
       turnPages(router)
-      addEventListener('pointerover', warm, { passive: true })
+      watchNetwork(router)
       if (document.readyState === 'complete') afterPainting()
       else addEventListener('load', afterPainting, { once: true })
     }

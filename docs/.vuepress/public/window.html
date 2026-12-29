@@ -390,7 +390,7 @@ const pulse=i=>{pulseI=i;pulseUntil=performance.now()+1700};
 /* a quiet room, then the sun comes out from behind a cloud: the room follows, the light grows where it always was */
 function arrive(i){
  const fromSec=sec>=0;
- epoch++;page=i;sec=-1;secEl.classList.remove('on');mark();hold(3200);pulse(i);
+ epoch++;page=i;sec=-1;secEl.classList.remove('on');mark();tellSec();hold(3200);pulse(i);
  setTx(shift);
  const lag=fromSec?950:(shift>0?650:150);
  T=-6;                                   // it has been on its way for a while already
@@ -418,9 +418,11 @@ function openSection(j){
  epoch++;const lit=page>=0||S>.02;page=-1;sec=j;wanted=null;busy=false;holdId++;
  if(lit){panel.classList.add('leaving');sunTo(0,1500,smooth)}
  later(1700,()=>{panel.innerHTML='';panel.classList.remove('leaving')});
- fillSec(j);secEl.classList.add('on');setTx(SEC);mark();
+ fillSec(j);secEl.classList.add('on');setTx(SEC);mark();tellSec();
 }
-function closeSec(){epoch++;sec=-1;secEl.classList.remove('on');setTx(0);mark()}
+function closeSec(){epoch++;sec=-1;secEl.classList.remove('on');setTx(0);mark();tellSec()}
+// the site keeps the open section in the address, so coming back finds it open
+const tellSec=()=>parent!==window&&parent.postMessage({type:'sec',i:sec},'*');
 function go(i){
  if(busy){wanted=i;return}
  if(i===page&&sec<0)return;

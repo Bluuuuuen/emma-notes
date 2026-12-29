@@ -29,6 +29,8 @@ function onMessage(event) {
     openSection()
     frame.value.focus({ preventScroll: true })
   }
+  // note the open section in this history entry, so Back returns to it
+  if (m.type === 'sec') router.replace({ path: route.path, hash: SECTIONS[m.i] ?? '' })
   if (m.type === 'nav') router.push(m.to)
   if (m.type === 'post') router.push(`/posts/${encodeURIComponent(m.slug)}.html`)
 }
