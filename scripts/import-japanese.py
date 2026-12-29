@@ -45,6 +45,8 @@ def apply_timings(text,number,overrides):
    elif current!=fix['now']:print(f'注意：第 {number} 课 {kind} {clip[index]} 的源时间已变化，未套用修正。')
  return text[:match.start(2)]+json.dumps(data,ensure_ascii=False)+text[match.end(2):]
 
+INDEX_STYLE='<style>body.idx main,body.idx .top{max-width:660px}.idx li{gap:10px}.idx li a{gap:14px}.idx li a.tqlink{flex:0 0 auto;display:inline-block;margin:0;padding:3px 16px;border:1px solid #d5cbb4;border-radius:999px;font-size:13px;line-height:1.7;letter-spacing:.08em;color:var(--acc);text-decoration:none;transition:background-color .2s,color .2s,border-color .2s}.idx li a.tqlink:hover,.idx li a.tqlink:focus-visible{background:var(--acc);border-color:var(--acc);color:#fff}@media(min-width:1240px){body.idx main,body.idx .top{max-width:1240px}body.idx main{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-content:start}body.idx main>:not(.unit){grid-column:1/-1}.idx li{gap:8px}.idx li a{gap:8px}.idx li b{min-width:3.8em}.idx li a.tqlink{padding:3px 10px}}</style>'
+
 def main():
  parser=argparse.ArgumentParser(description=__doc__)
  parser.add_argument('source',type=Path)
@@ -108,6 +110,8 @@ def main():
    text=text.replace('<body class="idx">',f'<body class="idx"><header class="top"><a href="{base}/japanese/">Emma Notes · Japanese</a><a href="{base}/">网站首页</a></header>',1)
   text=text.replace('<a href="index.html">目录</a>','<a href="index.html">课程目录</a>',1)
   if '</head>' not in text:raise ValueError(f'{path.name}: missing </head>')
+  # The source styles every link in the list as a full-width row; keep 翻译题 a small button.
+  if path.name=='index.html':text=text.replace('</head>',INDEX_STYLE+'</head>',1)
   text=text.replace('</head>',ANALYTICS+'</head>',1)
   # Hash the generated page, so style or timing changes also reload an open preview.
   digest=hashlib.sha256(text.encode('utf-8')).hexdigest()
