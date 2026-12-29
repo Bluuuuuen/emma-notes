@@ -532,8 +532,9 @@ $fixed: ".gx-play .gx-sheet [vp-content] div[style*='scale']:has(iframe[src$='pa
 // ---------- turning pages (turning.js) ----------
 // The old screen dissolves into the new one. Nothing fades up from the bare paper: that flashed white
 // between the dark pages.
+::view-transition-group(root),
 ::view-transition-old(root),
-::view-transition-new(root) { animation-duration: .45s; animation-timing-function: ease; }
+::view-transition-new(root) { animation-duration: .15s; animation-timing-function: ease; }
 // The navbar is laid out on the whole window's width, so its words sit in the same place whether or not a
 // page has a scrollbar; otherwise they would show doubled while one page dissolves into the next.
 .vp-theme-container .vp-navbar { right: auto; width: 100vw; }
