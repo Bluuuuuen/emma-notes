@@ -70,6 +70,10 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
       <span><small>第{{ unit.number }}単元</small>{{ unit.short }}</span>
     </button>
 
+    <a class="ja-mark" :href="withBase('/learn/ja/beginner/review/index.html')">
+        <span>复习</span>
+      </a>
+
     <aside class="ja-sheet" :aria-label="current?.title">
       <template v-if="current">
         <button type="button" class="ja-close" aria-label="关闭" @click="show(-1)">×</button>
@@ -123,11 +127,18 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
 .ja-home li a { display: inline-block; margin-right: 8px; padding: 0 12px; border: 1px solid #bcb196; color: #24211b; font-size: 12.5px; font-weight: 400; text-decoration: none !important; }
 .ja-home li a.ja-read { background: #24211b; border-color: #24211b; color: #f3ecda; }
 .ja-home li a:hover { border-color: #a8392f; }
+.ja-page [vp-content] .ja-home a.ja-mark { position: absolute; z-index: 1; top: 0; left: calc((100% - 15px) * 5 / 6 + 15px); filter: drop-shadow(2px 3px 4px rgb(10 8 5 / .4)); text-decoration: none; transition: left .8s cubic-bezier(.22, .8, .2, 1); }
+.ja-page [vp-content] .ja-home.open a.ja-mark { left: calc((100% - 375px) * 7.6 / 8.6 + 15px); }
+.ja-page [vp-content] .ja-home.open:has(> .ja-col:nth-of-type(6)[aria-expanded='true']) a.ja-mark { left: calc((100% - 375px) * 5 / 8.6 + 15px); }
+.ja-mark span { display: block; writing-mode: vertical-rl; padding: 12px 2px 22px; background: #f3ead6; color: #26221b; font-size: 14px; font-weight: 500; line-height: 1.6; letter-spacing: .2em; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 10px), 0 100%); border-top: 4px solid #a8392f; transition: background-color .3s, color .3s; }
+.ja-mark:hover span, .ja-mark:focus-visible span { background: #a8392f; color: #f8f1e0; }
 @media (max-width: 860px) {
   .ja-home, .ja-home.open { flex-wrap: wrap; height: auto; padding: 0; gap: 2px; }
   .ja-home .ja-col, .ja-home.open .ja-col, .ja-home .ja-col:hover, .ja-home.open .ja-col[aria-expanded='true'] { flex: 1; height: 360px; }
   .ja-col span { left: 50%; transform: translateX(-50%); bottom: 10px; padding: 10px 3px; font-size: 14px; }
   .ja-col small { display: none; }
+  .ja-page [vp-content] .ja-home.ja-home a.ja-mark { left: calc((100% - 10px) * 5 / 6 + 10px); }
+  .ja-mark span { padding: 8px 0 18px; font-size: 12px; }
   .ja-sheet { position: relative; display: none; flex-basis: 100%; width: auto; transform: none; }
   .ja-home.open .ja-sheet { display: block; }
 }
