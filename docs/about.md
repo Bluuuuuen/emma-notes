@@ -17,7 +17,7 @@ A first-year postgraduate in linguistics who loves sharing!
 
 Add this website to your bookmark bar if you like!  
 I will continue to update till the end of the world...  
-Contact Emma: wencan.wang.25@qq.com
+Contact Emma: ***wencan.wang.25@qq.com***
 
 ---
 

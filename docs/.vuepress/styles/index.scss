@@ -404,12 +404,22 @@ $fixed: ".gx-play .gx-sheet [vp-content] div[style*='scale']:has(iframe[src$='pa
   margin: 12px 0 20px;
   border-top: 1px solid var(--gx-rule);
   border-bottom: 1px solid var(--gx-rule);
-  summary { padding: 9px 0; font-size: 13px; letter-spacing: .24em; color: var(--gx-sepia); cursor: pointer; list-style: none; }
+  interpolate-size: allow-keywords;
+  summary { display: flex; align-items: center; gap: 10px; padding: 11px 0; font-size: 13px; letter-spacing: .24em; color: var(--gx-sepia); cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: '＋'; float: right; color: var(--gx-gold); letter-spacing: 0; }
-  &[open] summary::after { content: '－'; }
+  // says what a press does, with an arrow that dips to draw the eye
+  summary::after { content: '点击展开'; order: 1; margin-left: auto; font-size: 12px; letter-spacing: .16em; color: var(--gx-gold); }
+  summary::before { content: ''; order: 2; width: 7px; height: 7px; margin: 0 4px 4px 0; border: solid var(--gx-gold); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); animation: gx-dip 1.8s ease-in-out infinite; }
+  summary:hover { color: var(--gx-oxblood); }
+  &[open] summary::after { content: '收起'; }
+  &[open] summary::before { margin-bottom: -4px; transform: rotate(225deg); animation: none; }
+  // unfolds downwards where the browser can animate it; elsewhere it simply opens
+  &::details-content { height: 0; overflow: clip; transition: height .3s ease, content-visibility .3s allow-discrete; }
+  &[open]::details-content { height: auto; }
   p { margin: 2px 0 14px; font-size: 14.5px; line-height: 1.95; }
 }
+@keyframes gx-dip { 0%, 100% { translate: 0 0; } 50% { translate: 0 4px; } }
+@media (prefers-reduced-motion: reduce) { .gx [vp-content] .gx-fold summary::before { animation: none; } }
 
 // ---------- the four index pages ----------
 .gx-catalogue {
