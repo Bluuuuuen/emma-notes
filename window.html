@@ -369,9 +369,8 @@ function paper(i,delay){
   <div class="zh">${o.zh.map(l=>`<p ${rise(next())}>${l}</p>`).join('')}</div>
   <p class="by"><span ${rise(next(.25))}>— ${o.poet}, <em>${o.work}</em></span></p>
   <div ${rise(next(.3))}><ul class="gloss">${o.words.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul>
-  <div class="acts"><button data-say>聆听原句</button><button data-enter>进入${o.z} →</button></div></div></div>`;
+  <div class="acts"><button data-enter>进入${o.z} →</button></div></div></div>`;
  if(wide)fit(panel.firstElementChild);
- panel.querySelector('[data-say]').onclick=()=>{const u=new SpeechSynthesisUtterance(o.en.join(' '));u.lang='en-GB';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)};
  panel.querySelector('[data-enter]').onclick=()=>openSection(i);
 }
 function fillSec(j){
